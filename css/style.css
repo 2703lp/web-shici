@@ -1,0 +1,2936 @@
+/* ============================================================
+   墨韵诗心 · 全局样式
+   配色：宣纸 #eef5f0 / 墨色 #172a2a / 朱砂 #a33b2b / 黛青 #3b5a6b
+   字体：水墨书法风格（霞鹜文楷 / 思源宋体 / 楷体回退）
+   ============================================================ */
+
+/* ---------- 基础重置 ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "LXGW WenKai", "霞鹜文楷", "Noto Serif SC",
+                 "Songti SC", "STSong", "KaiTi", "楷体", serif;
+    color: #172a2a;
+    background-color: #eef5f0;
+    background-image:
+        radial-gradient(rgba(120, 150, 138, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(120, 150, 138, 0.06) 1px, transparent 1px);
+    background-size: 18px 18px, 28px 28px;
+    background-position: 0 0, 9px 14px;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: #a33b2b;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+a:hover {
+    color: #7a2a1f;
+}
+
+ul, ol {
+    padding-left: 1.4em;
+}
+
+/* ---------- 通用容器 ---------- */
+.container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* ---------- 页头导航 ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(234, 243, 238, 0.96);
+    border-bottom: 1px solid #c8d9ce;
+    backdrop-filter: blur(6px);
+}
+
+.header-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.logo-text {
+    font-size: 1.45rem;
+    letter-spacing: 0.2em;
+    color: #172a2a;
+    font-weight: 700;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 6px;
+    padding: 0;
+}
+
+.main-nav a {
+    display: block;
+    padding: 8px 18px;
+    color: #26372f;
+    border-radius: 999px;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: #a33b2b;
+    background: #e3f0e8;
+    border-color: #c8d9ce;
+}
+
+.nav-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #c8d9ce;
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 9px;
+}
+
+.nav-toggle span {
+    display: block;
+    height: 2px;
+    background: #172a2a;
+    margin: 5px 0;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* ---------- Hero 区域 ---------- */
+.hero {
+    position: relative;
+    padding: 110px 20px 120px;
+    text-align: center;
+    background:
+        linear-gradient(180deg, rgba(234, 243, 238, 0.2), rgba(234, 243, 238, 0.9)),
+        repeating-linear-gradient(90deg, transparent 0 46px, rgba(179, 155, 112, 0.10) 46px 47px);
+    border-bottom: 3px double #a7c2b4;
+}
+
+.hero-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    animation: fadeUp 0.9s ease both;
+}
+
+.hero-kicker {
+    letter-spacing: 0.5em;
+    color: #a33b2b;
+    font-size: 1.05rem;
+    margin-bottom: 18px;
+}
+
+.hero-title {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    letter-spacing: 0.15em;
+    color: #172a2a;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.hero-desc {
+    color: #5a5a5a;
+    font-size: 1.05rem;
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+    display: inline-block;
+    padding: 11px 30px;
+    border-radius: 999px;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    transition: all 0.3s ease;
+    border: 1px solid #a33b2b;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn--solid {
+    background: #a33b2b;
+    color: #f4faf6;
+}
+
+.btn--solid:hover {
+    background: #7a2a1f;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(163, 59, 43, 0.25);
+}
+
+.btn--solid:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn--ghost {
+    background: transparent;
+    color: #a33b2b;
+}
+
+.btn--ghost:hover {
+    background: #a33b2b;
+    color: #f4faf6;
+    transform: translateY(-2px);
+}
+
+/* ---------- 通用节段 ---------- */
+.section {
+    padding: 72px 0;
+}
+
+.section--tinted {
+    background: rgba(238, 230, 211, 0.55);
+    border-top: 1px solid #d2e1d7;
+    border-bottom: 1px solid #d2e1d7;
+}
+
+.section-head {
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.section-head h2 {
+    font-size: 1.8rem;
+    letter-spacing: 0.22em;
+    color: #172a2a;
+    display: inline-block;
+    position: relative;
+    padding-bottom: 12px;
+    font-weight: 500;
+}
+
+.section-head h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 3px;
+    background: #a33b2b;
+    border-radius: 2px;
+}
+
+.section-head p {
+    color: #5c6f68;
+    margin-top: 14px;
+}
+
+/* ---------- 卡片布局 ---------- */
+.card-grid {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.poem-card {
+    flex: 1 1 300px;
+    max-width: 350px;
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(40, 80, 68, 0.06);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.poem-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 30px rgba(40, 80, 68, 0.14);
+}
+
+.poem-card__media img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-bottom: 1px solid #cfe0d6;
+}
+
+.poem-card__body {
+    padding: 22px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.poem-card__era {
+    font-size: 0.85rem;
+    color: #a33b2b;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+}
+
+.poem-card__title {
+    font-size: 1.35rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 2px;
+    font-weight: 500;
+}
+
+.poem-card__author {
+    color: #52736b;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.poem-card__text {
+    color: #33443f;
+    font-size: 0.98rem;
+    margin-bottom: 18px;
+}
+
+.poem-card__more {
+    margin-top: auto;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+}
+
+/* ---------- 图文浮动排版 ---------- */
+.prose-block {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.prose-block__img {
+    float: left;
+    width: 300px;
+    margin: 6px 26px 18px 0;
+    border: 1px solid #c8d9ce;
+    border-radius: 8px;
+}
+
+.prose-block h3 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: #3b5a6b;
+    font-weight: 500;
+}
+
+.prose-block p {
+    margin-bottom: 14px;
+    color: #33443f;
+}
+
+.num-list {
+    margin-top: 10px;
+}
+
+.num-list li {
+    margin-bottom: 8px;
+    color: #33443f;
+}
+
+/* ---------- 音频盒子 ---------- */
+.audio-box {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: 0 4px 14px rgba(40, 80, 68, 0.06);
+}
+
+.audio-box__icon {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #a33b2b;
+    color: #f4faf6;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.audio-box__main h3 {
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.audio-box__main p {
+    color: #5c6f68;
+    margin-bottom: 10px;
+}
+
+.audio-box audio {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.audio-box__tip,
+.video-box__tip {
+    font-size: 0.85rem;
+    color: #5b7a70;
+    margin-top: 10px;
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+    background: #172a2a;
+    color: #c9dbd1;
+    margin-top: 20px;
+}
+
+.footer-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 50px 20px 34px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.footer-col {
+    flex: 1 1 220px;
+}
+
+.footer-col h4 {
+    color: #e3f0e8;
+    font-size: 1.05rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(240, 230, 210, 0.25);
+    font-weight: 500;
+}
+
+.footer-col p,
+.footer-col li {
+    font-size: 0.92rem;
+    line-height: 1.9;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col a {
+    color: #c9dbd1;
+}
+
+.footer-col a:hover {
+    color: #cfe6da;
+}
+
+.copyright {
+    border-top: 1px solid rgba(240, 230, 210, 0.18);
+    text-align: center;
+    padding: 18px 20px 26px;
+    font-size: 0.85rem;
+    color: #75907f;
+}
+
+/* ---------- 子页面标题 ---------- */
+.page-hero {
+    padding: 64px 20px 46px;
+    text-align: center;
+    background:
+        linear-gradient(180deg, rgba(223, 236, 229, 0.92), rgba(234, 243, 238, 0.24)),
+        repeating-linear-gradient(0deg, transparent 0 30px, rgba(70, 110, 96, 0.06) 30px 31px);
+    border-bottom: 1px solid #d2e1d7;
+}
+
+.page-hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    letter-spacing: 0.22em;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.page-hero p {
+    color: #5c6f68;
+}
+
+/* ---------- 诗词赏析条目 ---------- */
+.poem-list {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.poem-detail {
+    display: flex;
+    gap: 36px;
+    align-items: flex-start;
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: 0 4px 14px rgba(40, 80, 68, 0.06);
+    scroll-margin-top: 90px;
+}
+
+.poem-detail__visual {
+    flex: 0 0 240px;
+}
+
+.poem-detail__visual img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border: 1px solid #cfe0d6;
+    border-radius: 8px;
+}
+
+.poem-detail__content {
+    flex: 1;
+}
+
+.poem-detail__meta {
+    font-size: 0.85rem;
+    color: #a33b2b;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+}
+
+.poem-detail h2 {
+    font-size: 1.6rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 14px;
+    font-weight: 500;
+}
+
+.poem-lines {
+    background: #e8f2ec;
+    border-left: 4px solid #a33b2b;
+    padding: 14px 20px;
+    margin-bottom: 18px;
+    font-size: 1.08rem;
+    color: #26372f;
+    line-height: 2;
+}
+
+.poem-detail h3 {
+    color: #3b5a6b;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.poem-detail p {
+    color: #33443f;
+}
+
+/* ---------- 视频盒子 ---------- */
+.video-box {
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: 0 4px 14px rgba(40, 80, 68, 0.06);
+}
+
+.video-box h2 {
+    font-size: 1.4rem;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.video-box > p {
+    color: #5c6f68;
+    margin-bottom: 14px;
+}
+
+.video-box video {
+    width: 100%;
+    max-height: 480px;
+    border-radius: 8px;
+    border: 1px solid #cfe0d6;
+    background: #111;
+}
+
+/* ---------- 表格 ---------- */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.poet-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #f7fcf9;
+    border: 1px solid #c8d9ce;
+    box-shadow: 0 4px 14px rgba(40, 80, 68, 0.05);
+}
+
+.poet-table caption {
+    caption-side: top;
+    padding: 12px;
+    font-size: 1.05rem;
+    color: #3b5a6b;
+    letter-spacing: 0.1em;
+}
+
+.poet-table th,
+.poet-table td {
+    border: 1px solid #cfe0d6;
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 0.95rem;
+}
+
+.poet-table thead th {
+    background: #d8e7de;
+    color: #172a2a;
+    letter-spacing: 0.08em;
+}
+
+.poet-table tbody th {
+    background: #eaf4ee;
+    white-space: nowrap;
+}
+
+.poet-table tbody tr:hover {
+    background: #e8f2ec;
+}
+
+/* ---------- 列表 ---------- */
+.dot-list {
+    list-style: none;
+    padding: 0;
+}
+
+.dot-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+    color: #33443f;
+}
+
+.dot-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #a33b2b;
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.poet-notes {
+    margin-top: 32px;
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 10px;
+    padding: 24px 28px;
+}
+
+.poet-notes h3 {
+    margin-bottom: 10px;
+    color: #3b5a6b;
+    font-weight: 500;
+}
+
+/* ---------- 关于页双栏 ---------- */
+.two-col {
+    display: flex;
+    gap: 44px;
+    align-items: flex-start;
+}
+
+.about-text {
+    flex: 1 1 560px;
+}
+
+.about-text h2 {
+    font-size: 1.35rem;
+    letter-spacing: 0.12em;
+    margin: 26px 0 12px;
+    color: #3b5a6b;
+    font-weight: 500;
+}
+
+.about-text h2:first-child {
+    margin-top: 0;
+}
+
+.about-text p {
+    color: #33443f;
+    margin-bottom: 12px;
+}
+
+.about-aside {
+    flex: 0 1 320px;
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(40, 80, 68, 0.05);
+}
+
+.about-aside h2 {
+    font-size: 1.15rem;
+    letter-spacing: 0.12em;
+    margin: 18px 0 10px;
+    color: #3b5a6b;
+    font-weight: 500;
+}
+
+.about-aside h2:first-child {
+    margin-top: 0;
+}
+
+.about-aside p {
+    color: #33443f;
+    font-size: 0.95rem;
+}
+
+/* ---------- 表单 ---------- */
+.contact-form {
+    max-width: 640px;
+    margin: 0 auto;
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 10px;
+    padding: 30px 32px;
+    box-shadow: 0 4px 14px rgba(40, 80, 68, 0.06);
+}
+
+.form-row {
+    margin-bottom: 18px;
+}
+
+.form-row label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    color: #26372f;
+}
+
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row textarea,
+.form-row select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c8d9ce;
+    border-radius: 6px;
+    background: #f4faf6;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #172a2a;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.form-row input:focus,
+.form-row textarea:focus,
+.form-row select:focus {
+    outline: none;
+    border-color: #a33b2b;
+    box-shadow: 0 0 0 3px rgba(163, 59, 43, 0.12);
+}
+
+.form-row--inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-row--inline label {
+    margin-bottom: 0;
+}
+
+.form-row--inline select {
+    width: auto;
+    min-width: 160px;
+}
+
+.checkbox-label {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    width: auto;
+}
+
+/* ---------- 动画 ---------- */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============================================================
+   诗词搜索 & 诗人流派 —— 新增样式
+   ============================================================ */
+
+/* ---------- 诗词搜索框 ---------- */
+.poem-search {
+    max-width: 680px;
+    margin: 0 auto 34px;
+}
+
+.poem-search__row {
+    display: flex;
+    gap: 10px;
+}
+
+.poem-search__row input[type="search"] {
+    flex: 1;
+    padding: 12px 18px;
+    border: 1px solid #a7c2b4;
+    border-radius: 999px;
+    background: #f7fcf9;
+    font-family: inherit;
+    font-size: 1rem;
+    color: #172a2a;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.poem-search__row input[type="search"]:focus {
+    outline: none;
+    border-color: #a33b2b;
+    box-shadow: 0 0 0 4px rgba(163, 59, 43, 0.10);
+}
+
+.poem-search__row .btn {
+    flex: 0 0 auto;
+    border-radius: 999px;
+    padding: 12px 28px;
+}
+
+.poem-search__hint {
+    text-align: center;
+    font-size: 0.82rem;
+    color: #5b7a70;
+    margin-top: 10px;
+}
+
+/* ---------- 搜索结果 ---------- */
+.poem-results {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.poem-result-item {
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 10px;
+    padding: 22px 26px;
+    box-shadow: 0 3px 10px rgba(40, 80, 68, 0.05);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.poem-result-item:hover {
+    border-color: #a7c2b4;
+    box-shadow: 0 8px 20px rgba(40, 80, 68, 0.10);
+}
+
+.poem-result-item__title {
+    font-size: 1.15rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.poem-result-item__meta {
+    font-size: 0.85rem;
+    color: #a33b2b;
+    margin-bottom: 10px;
+}
+
+.poem-result-item__content {
+    color: #33443f;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.poem-results__empty,
+.poem-results__error {
+    text-align: center;
+    padding: 30px;
+    color: #5b7a70;
+    font-size: 0.95rem;
+}
+
+.poem-results__error {
+    color: #a33b2b;
+}
+
+.poem-results__loading {
+    text-align: center;
+    padding: 30px;
+    color: #a33b2b;
+    letter-spacing: 0.1em;
+}
+
+/* ---------- 诗人搜索 ---------- */
+.poet-search {
+    display: flex;
+    gap: 10px;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.poet-search input {
+    flex: 1;
+    padding: 11px 18px;
+    border: 1px solid #a7c2b4;
+    border-radius: 999px;
+    background: #f7fcf9;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.poet-search input:focus {
+    outline: none;
+    border-color: #a33b2b;
+    box-shadow: 0 0 0 4px rgba(163, 59, 43, 0.10);
+}
+
+.poet-search-result {
+    max-width: 560px;
+    margin: 18px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* ---------- 流派卡片网格 ---------- */
+.school-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+}
+
+.school-card {
+    flex: 1 1 260px;
+    max-width: 300px;
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 12px;
+    padding: 26px 24px 22px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    box-shadow: 0 4px 14px rgba(40, 80, 68, 0.05);
+}
+
+.school-card:hover {
+    transform: translateY(-6px);
+    border-color: #a7c2b4;
+    box-shadow: 0 14px 28px rgba(40, 80, 68, 0.12);
+}
+
+.school-card.is-open {
+    border-color: #a33b2b;
+}
+
+.school-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.school-card__head h3 {
+    font-size: 1.25rem;
+    letter-spacing: 0.14em;
+    color: #172a2a;
+    font-weight: 500;
+}
+
+.school-card__arrow {
+    color: #a33b2b;
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+}
+
+.school-card.is-open .school-card__arrow {
+    transform: rotate(180deg);
+}
+
+.school-card__desc {
+    font-size: 0.9rem;
+    color: #5c6f68;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.school-card__poets {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed #cfe0d6;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.school-card__poets[hidden] {
+    display: none;
+}
+
+.poet-chip {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid #c8d9ce;
+    border-radius: 999px;
+    background: #eef5f0;
+    color: #26372f;
+    font-family: inherit;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.poet-chip:hover {
+    background: #a33b2b;
+    border-color: #a33b2b;
+    color: #f4faf6;
+    transform: translateY(-2px);
+}
+
+.poet-chip:active {
+    transform: translateY(0);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+    .poem-detail {
+        flex-direction: column;
+    }
+
+    .poem-detail__visual {
+        flex: none;
+        width: 100%;
+    }
+
+    .poem-detail__visual img {
+        height: 220px;
+    }
+
+    .two-col {
+        flex-direction: column;
+    }
+
+    .about-aside {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 760px) {
+    .nav-toggle {
+        display: block;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #eef5f0;
+        border-bottom: 1px solid #c8d9ce;
+        display: none;
+        padding: 10px 20px 18px;
+        box-shadow: 0 10px 18px rgba(40, 80, 68, 0.08);
+    }
+
+    .main-nav.is-open {
+        display: block;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .main-nav a {
+        border-radius: 6px;
+        padding: 10px 14px;
+    }
+
+    .header-inner {
+        position: relative;
+    }
+
+    .prose-block__img {
+        float: none;
+        width: 100%;
+        margin: 0 0 18px;
+    }
+
+    .audio-box {
+        flex-direction: column;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        gap: 26px;
+    }
+}
+
+@media (max-width: 520px) {
+    .hero {
+        padding: 72px 16px 82px;
+    }
+
+    .section {
+        padding: 52px 0;
+    }
+
+    .poem-detail,
+    .video-box,
+    .contact-form {
+        padding: 20px;
+    }
+
+    .form-row--inline {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .poem-search__row {
+        flex-direction: column;
+    }
+
+    .poem-search__row .btn {
+        width: 100%;
+    }
+
+    .poet-search {
+        flex-direction: column;
+    }
+
+    .school-card {
+        max-width: 100%;
+    }
+}
+
+/* ============================================================
+   翻转诗词卡片：首页「名篇撷英」与赏析页检索结果共用
+   正面读诗，点击后绕 Y 轴翻转，背面显示创作背景
+   ============================================================ */
+.poem-flip {
+    perspective: 1500px;
+    height: var(--flip-h, 430px);
+    outline: none;
+    cursor: pointer;
+}
+
+.card-grid .poem-flip {
+    flex: 1 1 300px;
+    max-width: 350px;
+}
+
+.poem-flip__inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.72s cubic-bezier(0.22, 0.68, 0.24, 1);
+}
+
+.poem-flip.is-flipped .poem-flip__inner {
+    transform: rotateY(180deg);
+}
+
+.poem-flip__face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #cfe0d6;
+    border-radius: 10px;
+    background: #f7fcf9;
+    box-shadow: 0 4px 14px rgba(40, 80, 68, 0.06);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.poem-flip:hover .poem-flip__face {
+    box-shadow: 0 14px 28px rgba(40, 80, 68, 0.14);
+}
+
+.poem-flip:focus-visible .poem-flip__face--front {
+    border-color: #a33b2b;
+    box-shadow: 0 0 0 3px rgba(163, 59, 43, 0.16);
+}
+
+/* ---------- 正面：诗句 ---------- */
+.poem-flip__face--front {
+    padding: 20px 22px 16px;
+}
+
+.poem-flip__head {
+    border-bottom: 1px solid #dcebe2;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+}
+
+.poem-flip__meta {
+    margin: 0 0 6px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: #a33b2b;
+}
+
+.poem-flip__title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    color: #1b2c28;
+}
+
+.poem-flip__content {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+    overflow-y: auto;
+    white-space: pre-line;
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: #33443f;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: #c9dcd0 transparent;
+}
+
+.poem-flip__content::-webkit-scrollbar,
+.poem-flip__back-body::-webkit-scrollbar {
+    width: 5px;
+}
+
+.poem-flip__content::-webkit-scrollbar-thumb {
+    background: #cfdfd4;
+    border-radius: 3px;
+}
+
+.poem-flip__back-body::-webkit-scrollbar-thumb {
+    background: rgba(191, 224, 207, 0.45);
+    border-radius: 3px;
+}
+
+.poem-flip__hint {
+    flex: none;
+    margin-top: 10px;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    color: #5b7a70;
+    text-align: right;
+}
+
+/* ---------- 背面：创作背景 ---------- */
+.poem-flip__face--back {
+    transform: rotateY(180deg);
+    padding: 20px 22px 16px;
+    color: #e3f0e8;
+    border-color: #17383d;
+    background:
+        radial-gradient(circle at 84% 10%, rgba(126, 190, 168, 0.22), transparent 46%),
+        linear-gradient(158deg, #1b3f43 0%, #0c2226 100%);
+    box-shadow: 0 14px 28px rgba(12, 28, 28, 0.28);
+}
+
+.poem-flip__back-title {
+    flex: none;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    font-size: 1.02rem;
+    letter-spacing: 0.18em;
+    color: #bfe0cf;
+    border-bottom: 1px solid rgba(191, 224, 207, 0.35);
+}
+
+.poem-flip__back-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.poem-flip__back-text {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.85;
+    text-align: justify;
+    color: rgba(227, 240, 232, 0.92);
+}
+
+.poem-flip__back-text + .poem-flip__back-text {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(191, 224, 207, 0.22);
+}
+
+.poem-flip__back-meta {
+    flex: none;
+    margin: 12px 0 0;
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    color: #a8c6b6;
+}
+
+.poem-flip__back-hint {
+    flex: none;
+    font-size: 0.74rem;
+    color: rgba(191, 224, 207, 0.6);
+    text-align: right;
+}
+
+.poem-flip__back-foot {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.poem-flip__back-link {
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    color: #bfe0cf;
+    border-bottom: 1px dotted rgba(191, 224, 207, 0.55);
+    padding-bottom: 1px;
+}
+
+.poem-flip__back-link:hover {
+    color: #eef7f2;
+}
+
+/* 首页卡片：顶部配意境图 */
+.poem-flip--featured .poem-flip__media {
+    flex: none;
+    margin: -20px -22px 14px;
+}
+
+.poem-flip--featured .poem-flip__media img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-bottom: 1px solid #cfe0d6;
+}
+
+/* 首页诗句用 <br> 断行，关掉 pre-line 以免源码缩进被当成空行；诗句在卡片里居中 */
+.poem-flip--featured .poem-flip__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+}
+
+.poem-flip__verse {
+    text-align: center;
+    line-height: 1.95;
+}
+
+/* ---------- 检索结果：一列三个 ---------- */
+.poem-results--grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.poem-results--grid > .poem-search__hint {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+    font-size: 0.8rem;
+    text-align: left;
+}
+
+.poem-results--grid .poem-flip {
+    --flip-h: 380px;
+}
+
+.poem-cards-tip {
+    margin: 18px 0 0;
+    text-align: center;
+    font-size: 0.84rem;
+    letter-spacing: 0.04em;
+    color: #5b7a70;
+}
+
+@media (max-width: 1080px) {
+    .poem-results--grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .poem-results--grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .poem-flip,
+    .poem-results--grid .poem-flip {
+        --flip-h: 360px;
+    }
+}
+
+/* ============================================================
+   首页时令轮换信息条 / 联网检索背景 / 诗人简表 / 生平速览
+   ============================================================ */
+
+/* ---------- 首页「名篇撷英」的时令说明 ---------- */
+.featured-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 16px;
+    margin: 0 0 22px;
+    padding: 11px 18px;
+    border: 1px solid #dcebe2;
+    border-left: 3px solid #a33b2b;
+    border-radius: 5px;
+    background: #eff7f2;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    color: #45635a;
+}
+
+.featured-meta__date {
+    font-weight: 600;
+    color: #1b2c28;
+}
+
+.featured-meta__term {
+    color: #a33b2b;
+}
+
+.featured-meta__note,
+.featured-meta__list {
+    flex: 1 1 100%;
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: #5b7a70;
+}
+
+/* 卡片上的节气小标签 */
+.poem-flip__badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 1px 8px;
+    border: 1px solid rgba(163, 59, 43, 0.4);
+    border-radius: 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: #a33b2b;
+}
+
+/* 背面资料来源 / 检索状态 */
+.poem-flip__back-src {
+    margin: 12px 0 0;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(191, 224, 207, 0.22);
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: rgba(191, 224, 207, 0.7);
+}
+
+.poem-flip__back-text--idle,
+.poem-flip__back-text--loading {
+    color: rgba(227, 240, 232, 0.7);
+}
+
+.poem-flip__back-text--empty {
+    color: #cfe4d7;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- 诗人简表 ---------- */
+.poet-table--roster {
+    min-width: 780px;
+}
+
+.poet-table--roster tbody td {
+    font-size: 0.88rem;
+    color: #33443f;
+}
+
+.poet-table--roster tbody tr.is-selected {
+    background: #e3f0e8;
+}
+
+.poet-table--roster tbody tr.is-selected .poet-name {
+    color: #a33b2b;
+    border-bottom-color: #a33b2b;
+}
+
+.dyn-cell {
+    padding: 3px 9px;
+    border: 1px solid #c8d9ce;
+    border-radius: 12px;
+    background: #f2f9f4;
+    font: inherit;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: #45635a;
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    white-space: nowrap;
+}
+
+.dyn-cell:hover {
+    color: #a33b2b;
+    border-color: #a33b2b;
+    background: #f3faf6;
+}
+
+.poet-name {
+    padding: 0;
+    border: 0;
+    border-bottom: 1px dotted #a9b9c2;
+    background: none;
+    font: inherit;
+    letter-spacing: 0.08em;
+    color: #3b5a6b;
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.poet-name:hover {
+    color: #a33b2b;
+    border-bottom-color: #a33b2b;
+}
+
+.roster-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin: 0 0 12px;
+}
+
+.roster-bar__hint {
+    margin: 0;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    color: #52736b;
+}
+
+.roster-reset {
+    padding: 5px 14px;
+    border: 1px solid #c8d9ce;
+    border-radius: 14px;
+    background: #f2f9f4;
+    font: inherit;
+    font-size: 0.78rem;
+    color: #45635a;
+    cursor: pointer;
+}
+
+.roster-reset:hover {
+    color: #a33b2b;
+    border-color: #a33b2b;
+}
+
+/* ---------- 诗人详情（点姓名后展开） ---------- */
+.poet-detail {
+    margin: 0 0 22px;
+}
+
+.poet-detail__card {
+    position: relative;
+    padding: 22px 26px 20px;
+    border: 1px solid #d3e3d9;
+    border-left: 3px solid #a33b2b;
+    border-radius: 6px;
+    background: #fffdf5;
+    box-shadow: 0 8px 24px rgba(40, 80, 68, 0.09);
+}
+
+.poet-detail__head h3 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #1b2c28;
+}
+
+.poet-detail__years {
+    margin-left: 10px;
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: #5b7a70;
+}
+
+.poet-detail__sub {
+    margin: 0 0 12px;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: #52736b;
+}
+
+.poet-detail__bio {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    line-height: 1.95;
+    color: #33443f;
+    text-align: justify;
+}
+
+.poet-detail__works {
+    margin: 0 0 12px;
+    font-size: 0.84rem;
+    color: #5a4a35;
+}
+
+.poet-work {
+    margin-right: 14px;
+    color: #a33b2b;
+    letter-spacing: 0.04em;
+}
+
+.poet-detail__acts {
+    margin: 0;
+}
+
+.poet-detail__link {
+    font-size: 0.84rem;
+    color: #a33b2b;
+    border-bottom: 1px dotted #a33b2b;
+    padding-bottom: 1px;
+}
+
+.poet-detail__close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    color: #5b7a70;
+    cursor: pointer;
+}
+
+.poet-detail__close:hover {
+    color: #a33b2b;
+}
+
+/* ---------- 查找诗人：生平速览小卡片 ---------- */
+.poet-bio {
+    margin-top: 16px;
+    border: 1px solid #cfe0d6;
+    border-radius: 8px;
+    background: #f7fcf9;
+    box-shadow: 0 4px 14px rgba(40, 80, 68, 0.06);
+    overflow: hidden;
+}
+
+.poet-bio__toggle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 12px 18px;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.poet-bio__toggle:hover {
+    background: #eff7f2;
+}
+
+.poet-bio__name {
+    flex: none;
+    font-size: 1.02rem;
+    letter-spacing: 0.11em;
+    color: #1b2c28;
+}
+
+.poet-bio__sub {
+    flex: 1 1 auto;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    color: #5b7a70;
+}
+
+.poet-bio__open {
+    flex: none;
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    color: #a33b2b;
+}
+
+.poet-bio__body {
+    padding: 2px 18px 16px;
+    border-top: 1px dashed #dcebe2;
+}
+
+.poet-bio__text {
+    margin: 12px 0 10px;
+    font-size: 0.88rem;
+    line-height: 1.92;
+    color: #33443f;
+    text-align: justify;
+}
+
+.poet-bio__works {
+    margin: 0 0 10px;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: #45635a;
+}
+
+.poet-bio__link {
+    font-size: 0.82rem;
+    color: #a33b2b;
+    border-bottom: 1px dotted #a33b2b;
+    padding-bottom: 1px;
+}
+
+.poet-bio__others {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 0.8rem;
+    color: #5b7a70;
+}
+
+.poet-bio.is-open {
+    border-color: #c7dbcf;
+}
+
+@media (max-width: 700px) {
+    .featured-meta {
+        font-size: 0.78rem;
+        padding: 10px 14px;
+    }
+
+    .poet-bio__toggle {
+        flex-wrap: wrap;
+        gap: 4px 10px;
+    }
+
+    .poet-bio__sub {
+        flex-basis: 100%;
+        order: 3;
+    }
+
+    .poet-bio__open {
+        margin-left: auto;
+    }
+
+    .poet-detail__card {
+        padding: 20px 18px 16px;
+    }
+}
+/* 赏析页按诗人检索时，结果网格第一行的生平速览卡（占整行） */
+.poet-bio--inline {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+}
+
+.poet-bio--inline .poet-bio__toggle {
+    padding: 10px 18px;
+}
+/* ============================================================
+   2026-12 追加：四列卡片 / 精选赏析翻转 / 生平速览加高 /
+   水墨背景与动态画面 / 点击水波纹
+   ============================================================ */
+
+/* ---------- 一、首页八首，四列两排 ---------- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.card-grid .poem-flip {
+    flex: none;
+    max-width: none;
+    --flip-h: 372px;
+}
+
+.poem-flip--featured .poem-flip__face--front {
+    padding: 16px 18px 12px;
+}
+
+.poem-flip--featured .poem-flip__media {
+    margin: -16px -18px 12px;
+}
+
+.poem-flip--featured .poem-flip__media img {
+    height: 132px;
+}
+
+.poem-flip--featured .poem-flip__head {
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.poem-flip--featured .poem-flip__title {
+    font-size: 1.02rem;
+}
+
+.poem-flip--featured .poem-flip__content {
+    font-size: 0.86rem;
+}
+
+.poem-flip--featured .poem-flip__verse {
+    line-height: 1.9;
+}
+
+.poem-flip--featured .poem-flip__face--back {
+    padding: 16px 18px 12px;
+}
+
+@media (max-width: 1180px) {
+    .card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 880px) {
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 560px) {
+    .card-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card-grid .poem-flip {
+        --flip-h: 340px;
+    }
+}
+
+/* ---------- 二、检索结果也排四列 ---------- */
+.poem-results--grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.poem-results--grid .poem-flip {
+    --flip-h: 356px;
+}
+
+@media (max-width: 1180px) {
+    .poem-results--grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 860px) {
+    .poem-results--grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .poem-results--grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- 三、精选赏析：三张翻转卡 ---------- */
+.poem-list--flip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    align-items: start;
+}
+
+.poem-list--flip > .video-box {
+    grid-column: 1 / -1;
+}
+
+.poem-flip--classic {
+    --flip-h: 470px;
+}
+
+.poem-flip--classic .poem-flip__face--front {
+    padding: 0 0 14px;
+}
+
+.poem-flip--classic .poem-flip__media {
+    flex: none;
+    margin: 0;
+}
+
+.poem-flip--classic .poem-flip__media img {
+    width: 100%;
+    height: 188px;
+    object-fit: cover;
+    border-bottom: 1px solid #cfe0d6;
+}
+
+.poem-flip--classic .poem-flip__head {
+    margin: 16px 20px 12px;
+}
+
+.poem-flip--classic .poem-flip__title {
+    font-size: 1.32rem;
+}
+
+.poem-flip--classic .poem-flip__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    overflow: hidden;
+    white-space: normal;
+}
+
+.poem-flip--classic .poem-flip__verse {
+    font-size: 1rem;
+    line-height: 2.1;
+    text-align: center;
+}
+
+.poem-flip--classic .poem-flip__hint {
+    padding: 0 20px;
+}
+
+.poem-flip--classic .poem-flip__face--back {
+    padding: 22px 22px 18px;
+}
+
+.poem-flip--classic .poem-flip__back-title {
+    font-size: 1.06rem;
+}
+
+.poem-flip--classic .poem-flip__back-text {
+    font-size: 0.86rem;
+}
+
+@media (max-width: 980px) {
+    .poem-list--flip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .poem-list--flip {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .poem-flip--classic {
+        --flip-h: 440px;
+    }
+}
+
+/* ---------- 四、生平速览卡：加高 + 双栏更多内容 ---------- */
+.poet-bio__body {
+    padding: 4px 18px 18px;
+}
+
+.poet-bio.is-open .poet-bio__body {
+    min-height: 252px;
+}
+
+.poet-bio__grid {
+    display: grid;
+    grid-template-columns: 214px minmax(0, 1fr);
+    gap: 18px;
+    padding-top: 14px;
+}
+
+.poet-bio__facts {
+    align-self: start;
+    padding: 10px 14px;
+    border: 1px solid #dcebe2;
+    border-radius: 8px;
+    background: #eff7f2;
+}
+
+.poet-bio__fact {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    padding: 3px 0;
+    font-size: 0.8rem;
+    line-height: 1.8;
+}
+
+.poet-bio__fact span {
+    flex: none;
+    width: 34px;
+    color: #5b7a70;
+    letter-spacing: 0.06em;
+}
+
+.poet-bio__fact strong {
+    font-weight: 500;
+    color: #4a4034;
+}
+
+.poet-bio__main {
+    min-width: 0;
+}
+
+.poet-bio__text {
+    margin: 0 0 12px;
+}
+
+.poet-bio__quote {
+    margin: 0 0 12px;
+    padding: 9px 14px;
+    border-left: 3px solid #a33b2b;
+    background: #eef6f1;
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: #6b4a33;
+}
+
+.poet-bio__label {
+    margin: 0 0 6px;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: #5b7a70;
+}
+
+.poet-bio__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.poet-bio__list li {
+    padding: 2px 10px;
+    border: 1px solid #dcebe2;
+    border-radius: 999px;
+    background: #f7fcf9;
+    font-size: 0.76rem;
+    color: #45635a;
+}
+
+.poet-bio__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 14px 0 0;
+    font-size: 0.78rem;
+}
+
+.poet-bio__foot-note {
+    color: #6b8579;
+    letter-spacing: 0.04em;
+}
+
+.poet-bio--inline .poet-bio__body {
+    padding-bottom: 16px;
+}
+
+@media (max-width: 760px) {
+    .poet-bio__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .poet-bio.is-open .poet-bio__body {
+        min-height: 0;
+    }
+
+    .poet-bio__foot {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
+
+/* ============================================================
+   五、水墨背景：宣纸底纹 + 缓慢流动的山水（首页）
+   ============================================================ */
+body {
+    background-color: #dfece5;
+    background-image:
+        radial-gradient(circle at 12% 4%, rgba(26, 74, 64, 0.15), transparent 38%),
+        radial-gradient(circle at 88% 16%, rgba(14, 40, 42, 0.11), transparent 34%),
+        radial-gradient(circle at 72% 86%, rgba(30, 84, 72, 0.13), transparent 42%),
+        radial-gradient(circle at 26% 68%, rgba(46, 96, 84, 0.10), transparent 32%),
+        repeating-linear-gradient(0deg, rgba(120, 150, 138, 0.02) 0 1px, transparent 1px 9px);
+    background-attachment: fixed, fixed, fixed, fixed, scroll;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.ink-scene {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ink-scene__moon {
+    position: absolute;
+    top: 7vh;
+    right: 11vw;
+    width: clamp(96px, 11vw, 168px);
+    height: clamp(96px, 11vw, 168px);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 34% 32%, rgba(247, 252, 249, 0.95), rgba(226, 216, 194, 0.55) 62%, rgba(212, 199, 174, 0.18) 100%);
+    box-shadow: 0 0 60px 18px rgba(228, 216, 192, 0.35);
+    opacity: 0.75;
+    animation: inkMoon 14s ease-in-out infinite alternate;
+}
+
+.ink-scene__wash {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(26px);
+    opacity: 0.5;
+}
+
+.ink-scene__wash--a {
+    top: -8vh;
+    left: -6vw;
+    width: 46vw;
+    height: 46vw;
+    background: radial-gradient(circle, rgba(59, 90, 107, 0.16), transparent 70%);
+    animation: inkWashA 34s ease-in-out infinite alternate;
+}
+
+.ink-scene__wash--b {
+    bottom: -14vh;
+    right: -8vw;
+    width: 52vw;
+    height: 40vw;
+    background: radial-gradient(circle, rgba(23, 42, 42, 0.12), transparent 72%);
+    animation: inkWashB 42s ease-in-out infinite alternate;
+}
+
+.ink-scene__mountains {
+    position: absolute;
+    left: -3%;
+    bottom: 0;
+    width: 106%;
+    height: 64vh;
+    filter: blur(1.5px);
+    opacity: 0.9;
+}
+
+.ink-mtn {
+    transform-origin: 50% 100%;
+}
+
+.ink-mtn--far {
+    fill: rgba(59, 90, 107, 0.17);
+    animation: inkDriftA 30s ease-in-out infinite alternate;
+}
+
+.ink-mtn--mid {
+    fill: rgba(59, 90, 107, 0.22);
+    animation: inkDriftB 24s ease-in-out infinite alternate;
+}
+
+.ink-mtn--near {
+    fill: rgba(23, 42, 42, 0.17);
+    animation: inkDriftA 38s ease-in-out infinite alternate-reverse;
+}
+
+.ink-scene__mist {
+    position: absolute;
+    left: -20%;
+    width: 140%;
+    height: 90px;
+    filter: blur(12px);
+    background: linear-gradient(90deg, transparent, rgba(240, 248, 244, 0.85) 22%, rgba(240, 248, 244, 0.55) 60%, transparent);
+    opacity: 0.55;
+}
+
+.ink-scene__mist--a {
+    bottom: 34vh;
+    animation: inkMistA 26s ease-in-out infinite alternate;
+}
+
+.ink-scene__mist--b {
+    bottom: 22vh;
+    height: 70px;
+    animation: inkMistB 34s ease-in-out infinite alternate;
+    opacity: 0.45;
+}
+
+.ink-scene__mist--c {
+    bottom: 44vh;
+    height: 54px;
+    animation: inkMistA 44s ease-in-out infinite alternate-reverse;
+    opacity: 0.35;
+}
+
+@keyframes inkMoon {
+    from { opacity: 0.68; transform: translateY(0) scale(1); }
+    to   { opacity: 0.82; transform: translateY(-8px) scale(1.03); }
+}
+
+@keyframes inkWashA {
+    from { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    to   { transform: translate3d(3vw, 2vh, 0) scale(1.12) rotate(8deg); }
+}
+
+@keyframes inkWashB {
+    from { transform: translate3d(0, 0, 0) scale(1.05) rotate(0deg); }
+    to   { transform: translate3d(-3vw, -2vh, 0) scale(0.94) rotate(-10deg); }
+}
+
+@keyframes inkDriftA {
+    from { transform: translateX(-10px) scaleX(1.02); }
+    to   { transform: translateX(14px) scaleX(0.99); }
+}
+
+@keyframes inkDriftB {
+    from { transform: translateX(12px); }
+    to   { transform: translateX(-12px); }
+}
+
+@keyframes inkMistA {
+    from { transform: translateX(-6vw); opacity: 0.42; }
+    to   { transform: translateX(6vw); opacity: 0.62; }
+}
+
+@keyframes inkMistB {
+    from { transform: translateX(5vw); opacity: 0.3; }
+    to   { transform: translateX(-7vw); opacity: 0.52; }
+}
+
+/* 首页英雄区透出山水，别的页面保持原有纸色 */
+.hero {
+    background: linear-gradient(180deg, rgba(234, 243, 238, 0.03), rgba(234, 243, 238, 0.46));
+    backdrop-filter: blur(0.5px);
+}
+
+/* ---------- 六、点击空白处的水墨涟漪 ---------- */
+.ink-ripples {
+    position: absolute;
+    inset: 0;
+}
+
+.ink-ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0.12);
+    background:
+        radial-gradient(circle,
+            rgba(59, 90, 107, 0) 34%,
+            rgba(59, 90, 107, 0.42) 50%,
+            rgba(23, 42, 42, 0.20) 60%,
+            rgba(59, 90, 107, 0) 72%);
+    opacity: 0;
+    animation: inkRipple 1.25s cubic-bezier(0.16, 0.62, 0.26, 1) forwards;
+    mix-blend-mode: multiply;
+}
+
+@keyframes inkRipple {
+    0%   { opacity: 0.7; transform: translate(-50%, -50%) scale(0.12) rotate(var(--spin, 0deg)); }
+    60%  { opacity: 0.34; }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.45) rotate(var(--spin, 0deg)); }
+}
+
+/* 减少动态效果的用户：画面静止，涟漪不出现 */
+@media (prefers-reduced-motion: reduce) {
+    .ink-scene__moon,
+    .ink-scene__wash,
+    .ink-mtn,
+    .ink-scene__mist {
+        animation: none;
+    }
+
+    .ink-ripple {
+        display: none;
+    }
+}
+/* ============================================================
+   2026-12 追加（第二轮）· 青瓷主题细节
+   生平卡常展开 / 代表作点击 / 诗词雅戏
+   ============================================================ */
+
+/* ---------- 生平卡：常展开头部 ---------- */
+.poet-bio__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    padding: 4px 2px 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed #c8d9ce;
+}
+
+.poet-bio__head .poet-bio__name {
+    font-size: 1.24rem;
+    letter-spacing: 0.14em;
+    color: #172a2a;
+}
+
+.poet-bio__head .poet-bio__tag {
+    margin-left: auto;
+    padding: 2px 10px;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    color: #45635a;
+    background: #eef6f1;
+    border: 1px solid #cfe0d6;
+    border-radius: 999px;
+}
+
+.poet-bio--inline .poet-bio__body {
+    min-height: 260px;
+}
+
+.poet-bio__label-tip {
+    margin-left: 10px;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: #5b7a70;
+}
+
+/* ---------- 代表作标签：可点击 ---------- */
+.poet-bio__list li {
+    padding: 0;
+    list-style: none;
+    background: none;
+    border: 0;
+}
+
+.poet-work {
+    display: inline-block;
+    padding: 5px 12px;
+    font: inherit;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: #33443f;
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color 0.22s ease, background 0.22s ease,
+                border-color 0.22s ease, transform 0.22s ease;
+}
+
+.poet-work:hover {
+    color: #a33b2b;
+    border-color: #a7c2b4;
+    background: #eef6f1;
+    transform: translateY(-1px);
+}
+
+.poet-work.is-active {
+    color: #f7fcf9;
+    background: #2c5560;
+    border-color: #2c5560;
+}
+
+.poet-work-panel {
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: linear-gradient(180deg, #f4faf6, #eaf4ee);
+    border: 1px solid #cfe0d6;
+    border-left: 3px solid #2c5560;
+    border-radius: 10px;
+    animation: workPanelIn 0.3s ease both;
+}
+
+.poet-work-panel__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.94rem;
+    letter-spacing: 0.08em;
+    color: #172a2a;
+}
+
+.poet-work-panel__head span {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    color: #5b7a70;
+}
+
+.poet-work-panel__text {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 2;
+    color: #26372f;
+    white-space: pre-line;
+}
+
+.poet-work-panel__src,
+.poet-work-panel__loading,
+.poet-work-panel__empty {
+    margin: 8px 0 0;
+    font-size: 0.76rem;
+    line-height: 1.7;
+    color: #5b7a70;
+}
+
+.poet-work-panel__link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: #a33b2b;
+}
+
+@keyframes workPanelIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 诗词雅戏（game.html） ---------- */
+.game-shell {
+    padding: 26px 30px 30px;
+    background: linear-gradient(180deg, #f7fcf9 0%, #eef6f1 100%);
+    border: 1px solid #cfe0d6;
+    border-radius: 16px;
+    box-shadow: 0 16px 34px rgba(23, 42, 42, 0.08);
+}
+
+.game-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.game-tab {
+    padding: 8px 18px;
+    font: inherit;
+    font-size: 0.92rem;
+    letter-spacing: 0.1em;
+    color: #45635a;
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.24s ease;
+}
+
+.game-tab:hover { border-color: #a7c2b4; color: #a33b2b; }
+
+.game-tab.is-active {
+    color: #f7fcf9;
+    background: #2c5560;
+    border-color: #2c5560;
+}
+
+.game-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px dashed #c8d9ce;
+}
+
+.game-title {
+    margin: 0;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    color: #172a2a;
+}
+
+.game-stats {
+    display: flex;
+    gap: 18px;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: #5b7a70;
+}
+
+.game-stats b {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.02rem;
+    color: #a33b2b;
+}
+
+.game-progress {
+    height: 3px;
+    margin: -6px 0 20px;
+    background: #dcebe2;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.game-progress__bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #2c5560, #6d9a84);
+    transition: width 0.35s ease;
+}
+
+.game-qmeta {
+    margin: 0 0 10px;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    color: #5b7a70;
+}
+
+.game-lines {
+    margin: 0 0 22px;
+    padding: 18px 20px;
+    font-size: 1.16rem;
+    line-height: 2.05;
+    letter-spacing: 0.06em;
+    color: #172a2a;
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 12px;
+    white-space: pre-line;
+}
+
+.game-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.game-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    font: inherit;
+    font-size: 0.98rem;
+    text-align: left;
+    color: #26372f;
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease,
+                transform 0.2s ease, color 0.2s ease;
+}
+
+.game-option:hover:not(:disabled) {
+    border-color: #2c5560;
+    background: #eef6f1;
+    transform: translateY(-1px);
+}
+
+.game-option__key {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    font-size: 0.78rem;
+    color: #45635a;
+    background: #e3f0e8;
+    border-radius: 6px;
+}
+
+.game-option.is-right {
+    color: #143b2c;
+    background: #dff0e4;
+    border-color: #6d9a84;
+}
+
+.game-option.is-wrong {
+    color: #6b1d16;
+    background: #f6e2df;
+    border-color: #c07a6e;
+}
+
+.game-option:disabled { cursor: default; opacity: 0.92; }
+
+.game-fill {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.game-fill input {
+    flex: 1 1 260px;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 1rem;
+    color: #172a2a;
+    background: #f7fcf9;
+    border: 1px solid #cfe0d6;
+    border-radius: 10px;
+}
+
+.game-fill input:focus {
+    outline: none;
+    border-color: #2c5560;
+    box-shadow: 0 0 0 3px rgba(44, 85, 96, 0.12);
+}
+
+.game-feedback {
+    margin-top: 16px;
+    padding: 14px 18px;
+    font-size: 0.92rem;
+    line-height: 1.85;
+    color: #26372f;
+    background: #f4faf6;
+    border: 1px solid #cfe0d6;
+    border-left: 3px solid #2c5560;
+    border-radius: 10px;
+}
+
+.game-feedback strong { color: #a33b2b; }
+
+.game-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.game-foot {
+    margin: 18px 0 0;
+    font-size: 0.78rem;
+    line-height: 1.8;
+    color: #5b7a70;
+}
+
+.game-summary {
+    padding: 22px 24px;
+    text-align: center;
+    background: linear-gradient(180deg, #f7fcf9, #eef6f1);
+    border: 1px dashed #a7c2b4;
+    border-radius: 14px;
+}
+
+.game-summary h3 {
+    margin: 0 0 10px;
+    font-size: 1.24rem;
+    letter-spacing: 0.14em;
+    color: #172a2a;
+}
+
+.game-summary p {
+    margin: 0 0 16px;
+    font-size: 0.94rem;
+    color: #45635a;
+}
+
+@media (max-width: 720px) {
+    .game-options { grid-template-columns: 1fr; }
+    .game-shell { padding: 20px 18px 24px; }
+}
+
+/* ---------- 青瓷主题收尾 ---------- */
+.section--tinted {
+    background: linear-gradient(180deg, rgba(234, 244, 238, 0.72), rgba(223, 236, 229, 0.5));
+    border-top: 1px solid #dcebe2;
+    border-bottom: 1px solid #dcebe2;
+}
+
+.hero {
+    background: linear-gradient(180deg, rgba(223, 236, 229, 0.04), rgba(234, 244, 238, 0.5));
+}
+
+.poem-flip__face--front {
+    background: linear-gradient(180deg, #fbfefc 0%, #f2f9f5 100%);
+}
+
+.card-grid--triple {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+    .card-grid--triple { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .card-grid--triple { grid-template-columns: 1fr; }
+}
+
+.game-blank {
+    display: inline-block;
+    min-width: 7em;
+    margin: 0 2px;
+    border-bottom: 1.5px solid #2c5560;
+    color: #5b7a70;
+}
+
+/* ---------- 古韵清音：双音轨 ---------- */
+.audio-stack {
+    display: grid;
+    gap: 18px;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.audio-stack .audio-box {
+    max-width: none;
+    margin: 0;
+}
+
+.audio-box__icon {
+    font-size: 1.25rem;
+    letter-spacing: 0;
+}
+
+.audio-box audio {
+    width: 100%;
+}
+
+.audio-box__credit {
+    margin-top: 10px;
+    margin-bottom: 0;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: #7b8f88;
+}
+
+.video-box__credit {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    color: #7b8f88;
+}
+
+/* ---------- 赏析页：立轴短片 ---------- */
+.video-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 36px;
+    align-items: center;
+}
+
+.video-box__text > p {
+    color: #5c6f68;
+    margin-bottom: 10px;
+    line-height: 1.9;
+}
+
+.video-box__scroll {
+    margin: 0;
+    padding: 14px 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(180deg, #fdfefc 0%, #f3f8f4 100%);
+    border: 1px solid #cfe0d6;
+    border-radius: 4px;
+    box-shadow: 0 14px 30px rgba(30, 60, 50, 0.12);
+}
+
+.video-box__scroll video {
+    width: 240px;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 9 / 16;
+    border-radius: 2px;
+    background: #0f201c;
+}
+
+.video-box__scroll figcaption {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    color: #6c837a;
+}
+
+@media (max-width: 860px) {
+    .video-box {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        justify-items: center;
+    }
+    .video-box__text {
+        text-align: center;
+    }
+}
+
+
+
+/* 点击涟漪提升到正文之上：墨色落在纸面，才看得见 */
+.ink-ripples--top {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   2026-12 追加（第三轮）· 首页作品演示视频
+   ============================================================ */
+.demo-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 34px;
+    align-items: center;
+    background: #f8fdfa;
+    border: 1px solid #cfe0d6;
+    border-radius: 10px;
+    padding: 26px;
+    box-shadow: 0 6px 20px rgba(40, 80, 68, 0.07);
+}
+
+.demo-box__screen {
+    margin: 0;
+    padding: 10px;
+    background: linear-gradient(180deg, #fdfefc 0%, #eff7f2 100%);
+    border: 1px solid #cfe0d6;
+    border-radius: 6px;
+    box-shadow: 0 12px 28px rgba(30, 60, 50, 0.12);
+}
+
+.demo-box__screen video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 3px;
+    background: #0d2620;
+}
+
+.demo-box__text h3 {
+    font-size: 1.22rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #17403a;
+    margin-bottom: 10px;
+}
+
+.demo-box__text > p {
+    color: #5c6f68;
+    line-height: 1.9;
+    margin-bottom: 14px;
+    font-size: 0.94rem;
+}
+
+.demo-box__text ul {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+    border-top: 1px dashed #d5e6dc;
+}
+
+.demo-box__text li {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #e2eee7;
+    font-size: 0.88rem;
+    color: #4c6159;
+    line-height: 1.7;
+}
+
+.demo-box__text li strong {
+    flex: 0 0 46px;
+    color: #9c3b32;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.demo-box__tip {
+    font-size: 0.8rem !important;
+    color: #7b9089 !important;
+    letter-spacing: 0.02em;
+    margin-bottom: 0 !important;
+}
+
+@media (max-width: 860px) {
+    .demo-box {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 18px;
+    }
+}

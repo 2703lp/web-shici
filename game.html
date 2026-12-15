@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诗词雅戏 · 墨韵诗心</title>
+    <meta name="description" content="墨韵诗心诗词小游戏：猜诗题、补诗句、诗谜三种玩法，一边玩一边把名篇读熟。">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="ink-scene" aria-hidden="true">
+    <span class="ink-scene__moon"></span>
+    <span class="ink-scene__wash ink-scene__wash--a"></span>
+    <span class="ink-scene__wash ink-scene__wash--b"></span>
+    <svg class="ink-scene__mountains" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <path class="ink-mtn ink-mtn--far"
+              d="M0 520 L0 352 C92 330 150 288 232 300 C330 314 372 236 462 240 C560 244 592 322 690 318 C790 314 826 254 918 262 C1014 270 1064 336 1156 330 C1248 324 1320 372 1440 356 L1440 520 Z"/>
+        <path class="ink-mtn ink-mtn--mid"
+              d="M0 520 L0 410 C86 398 132 344 226 352 C322 360 366 292 470 300 C566 308 604 372 700 366 C796 360 848 300 944 310 C1042 320 1088 388 1188 380 C1284 372 1352 410 1440 402 L1440 520 Z"/>
+        <path class="ink-mtn ink-mtn--near"
+              d="M0 520 L0 462 C120 448 176 414 286 424 C396 434 442 386 552 392 C660 398 706 442 806 438 C908 434 964 396 1066 404 C1168 412 1244 452 1340 446 C1388 443 1414 456 1440 452 L1440 520 Z"/>
+    </svg>
+    <span class="ink-scene__mist ink-scene__mist--a"></span>
+    <span class="ink-scene__mist ink-scene__mist--b"></span>
+    <span class="ink-scene__mist ink-scene__mist--c"></span>
+</div>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="logo" href="index.html">
+            <img src="images/logo.svg" alt="墨韵诗心网站标志">
+            <span class="logo-text">墨韵诗心</span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="主导航">
+            <ul>
+                <li><a href="index.html">首&nbsp;&nbsp;页</a></li>
+                <li><a href="poems.html">诗词赏析</a></li>
+                <li><a href="poets.html">诗人小传</a></li>
+                <li><a href="game.html" class="active">诗词雅戏</a></li>
+                <li><a href="about.html">关于我们</a></li>
+            </ul>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开或收起导航菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<section class="page-hero">
+    <div class="container">
+        <h1>诗词雅戏</h1>
+        <p>猜诗题、补诗句、破诗谜——玩过一局，便把几首名篇又读熟一遍</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="game-shell" id="gameBoard" aria-live="polite"></div>
+
+        <div class="section-head" style="margin-top:34px">
+            <h2>三种玩法</h2>
+            <p>每题作答后都会给一句解析，答错也不必懊恼，正好补上那一课</p>
+        </div>
+
+        <div class="card-grid card-grid--triple">
+            <article class="school-card">
+                <div class="school-card__head">
+                    <h3>猜诗题</h3>
+                    
+                </div>
+                <p class="school-card__desc">看诗中的两句，从四个篇名里挑出它的出处，选项里都是真实篇目。</p>
+            </article>
+            <article class="school-card">
+                <div class="school-card__head">
+                    <h3>补诗句</h3>
+                    
+                </div>
+                <p class="school-card__desc">一首诗缺了一句，把它补完整，标点可省，按回车即可交卷。</p>
+            </article>
+            <article class="school-card">
+                <div class="school-card__head">
+                    <h3>诗谜</h3>
+                    
+                </div>
+                <p class="school-card__desc">谜面是白话转述或诗人别号，猜出对应的诗篇与诗人，附谜底小注。</p>
+            </article>
+        </div>
+
+        <p class="game-foot">
+            说明：题库收录名篇的通行版本，答案以通行本为准；诗句与解析均据本站赏析页整理，不取网络流传的改字版本。
+        </p>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-col">
+            <h4>关于本站</h4>
+            <p>墨韵诗心是一个以中国古典诗词赏析为主题的公益学习网站，愿你在平仄之间，寻得片刻宁静。</p>
+        </div>
+        <div class="footer-col">
+            <h4>快速导航</h4>
+            <ul>
+                <li><a href="index.html">网站首页</a></li>
+                <li><a href="poems.html">诗词赏析</a></li>
+                <li><a href="poets.html">诗人小传</a></li>
+                <li><a href="game.html">诗词雅戏</a></li>
+                <li><a href="about.html">关于我们</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>联系我们</h4>
+            <p>邮箱：moyunshixin@example.com</p>
+            <p>电话：010-8888 6666</p>
+            <p>地址：北京市海淀区文韵路 1 号</p>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2025 墨韵诗心 · 中国古典诗词赏析网站　|　制作人：李思远（2023001 班）</p>
+        <p>本站为课程实践作品，所引诗词均属公有领域，仅供学习交流</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/game-data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ink-ripple.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诗人小传 · 墨韵诗心</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="logo" href="index.html">
+            <img src="images/logo.svg" alt="墨韵诗心网站标志">
+            <span class="logo-text">墨韵诗心</span>
+        </a>
+        <nav class="main-nav" id="mainNav" aria-label="主导航">
+            <ul>
+                <li><a href="index.html">首&nbsp;&nbsp;页</a></li>
+                <li><a href="poems.html">诗词赏析</a></li>
+                <li><a href="poets.html" class="active">诗人小传</a></li>
+                <li><a href="game.html">诗词雅戏</a></li>
+                <li><a href="about.html">关于我们</a></li>
+            </ul>
+        </nav>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开或收起导航菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <h1>诗人小传</h1>
+            <p>按流派走近诗人，也可以直接在简表里按朝代检索：点朝代看一朝人物，点姓名读其生平与作品</p>
+        </div>
+    </section>
+
+    <!-- ==================== 诗人搜索 ==================== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>查找诗人</h2>
+                <p>输入姓名，第一排先给一张生平速览卡片：生平、名句、代表作都直接展开，点代表作还能读原文</p>
+            </div>
+            <form class="poet-search" id="poetSearchForm">
+                <input type="search" id="poetSearchInput"
+                       placeholder="搜索诗人姓名，如：李白、杜甫、王维……"
+                       autocomplete="off" aria-label="搜索诗人">
+                <button type="submit" class="btn btn--solid">查　找</button>
+            </form>
+            <div class="poet-search-result" id="poetSearchResult"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 诗歌流派卡片 ==================== -->
+    <section class="section section--tinted">
+        <div class="container">
+            <div class="section-head">
+                <h2>诗歌流派</h2>
+                <p>浪漫 · 现实 · 山水 · 边塞</p>
+            </div>
+
+            <div class="school-grid" id="schoolGrid">
+                <article class="school-card" data-school="romantic">
+                    <div class="school-card__head">
+                        <h3>浪漫主义</h3>
+                        <span class="school-card__arrow">▾</span>
+                    </div>
+                    <p class="school-card__desc">
+                        想象奇绝，追求自由理想，以夸张与比兴构筑瑰丽境界。鼻祖屈原，代表李白。
+                    </p>
+                    <div class="school-card__poets" hidden></div>
+                </article>
+
+                <article class="school-card" data-school="realist">
+                    <div class="school-card__head">
+                        <h3>现实主义</h3>
+                        <span class="school-card__arrow">▾</span>
+                    </div>
+                    <p class="school-card__desc">
+                        直面社会人生，以质朴白描反映民生疾苦。源头《诗经》，代表杜甫、白居易。
+                    </p>
+                    <div class="school-card__poets" hidden></div>
+                </article>
+
+                <article class="school-card" data-school="landscape">
+                    <div class="school-card__head">
+                        <h3>山水田园</h3>
+                        <span class="school-card__arrow">▾</span>
+                    </div>
+                    <p class="school-card__desc">
+                        寄情山水田园，风格空灵淡远，诗中有画。代表王维、孟浩然。
+                    </p>
+                    <div class="school-card__poets" hidden></div>
+                </article>
+
+                <article class="school-card" data-school="frontier">
+                    <div class="school-card__head">
+                        <h3>边塞诗派</h3>
+                        <span class="school-card__arrow">▾</span>
+                    </div>
+                    <p class="school-card__desc">
+                        写边塞风光与征戍生活，气象雄浑，慷慨悲壮。代表高适、岑参。
+                    </p>
+                    <div class="school-card__poets" hidden></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 诗人简表：由近及远 ==================== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>诗人简表</h2>
+                <p>自近代上溯先秦，点最左一列的朝代只看该朝诗人，点姓名展开生平与作品</p>
+            </div>
+
+            <div class="poet-detail" id="poetDetail" hidden></div>
+
+            <div class="roster-bar reveal">
+                <p class="roster-bar__hint" id="rosterHint">正在整理诗人名录…</p>
+                <button type="button" class="roster-reset" id="rosterReset" hidden>显示全部朝代</button>
+            </div>
+
+            <div class="table-wrap reveal">
+                <table class="poet-table poet-table--roster">
+                    <caption>历代代表诗人一览（由近及远）</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">朝代</th>
+                            <th scope="col">姓名</th>
+                            <th scope="col">生卒</th>
+                            <th scope="col">字号</th>
+                            <th scope="col">风格</th>
+                            <th scope="col">代表作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rosterBody"></tbody>
+                </table>
+            </div>
+
+            <div class="poet-notes reveal">
+                <h3>说明</h3>
+                <ul class="dot-list">
+                    <li>简表按「近现代 — 清 — 明 — 元 — 宋 — 唐 — 魏晋南北朝 — 汉 — 先秦」由近及远排列，同朝代内按生年先后。</li>
+                    <li>点击任意朝代，表格立即只保留该朝诗人；再点「显示全部朝代」即可还原。</li>
+                    <li>点击姓名，表格上方会展开这位诗人的生平与代表作，并可跳到诗词赏析页读他的全部作品。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-col">
+            <h4>关于本站</h4>
+            <p>墨韵诗心是一个以中国古典诗词赏析为主题的公益学习网站，愿你在平仄之间，寻得片刻宁静。</p>
+        </div>
+        <div class="footer-col">
+            <h4>快速导航</h4>
+            <ul>
+                <li><a href="index.html">网站首页</a></li>
+                <li><a href="poems.html">诗词赏析</a></li>
+                <li><a href="poets.html">诗人小传</a></li>
+                <li><a href="game.html">诗词雅戏</a></li>
+                <li><a href="about.html">关于我们</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>联系我们</h4>
+            <p>邮箱：moyunshixin@example.com</p>
+            <p>电话：010-8888 6666</p>
+            <p>地址：北京市海淀区文韵路 1 号</p>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2025 墨韵诗心 · 中国古典诗词赏析网站　|　制作人：李思远（2023001 班）</p>
+        <p>本站为课程实践作品，所引诗词均属公有领域，仅供学习交流</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/poets-data.js"></script>
+<script src="js/poets-page.js"></script>
+<script src="js/poet-works.js"></script>
+    <script src="js/ink-ripple.js"></script>
+</body>
+</html>

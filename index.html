@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>墨韵诗心 · 中国古典诗词赏析</title>
+    <meta name="description" content="墨韵诗心——以中国古典诗词赏析为主题的传统文化网站">
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ==================== 背景：缓慢流动的水墨山水（纯装饰） ==================== -->
+<div class="ink-scene" aria-hidden="true">
+    <span class="ink-scene__moon"></span>
+    <span class="ink-scene__wash ink-scene__wash--a"></span>
+    <span class="ink-scene__wash ink-scene__wash--b"></span>
+    <svg class="ink-scene__mountains" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <path class="ink-mtn ink-mtn--far"
+              d="M0 520 L0 352 C92 330 150 288 232 300 C330 314 372 236 462 240 C560 244 592 322 690 318 C790 314 826 254 918 262 C1014 270 1064 336 1156 330 C1248 324 1320 372 1440 356 L1440 520 Z"/>
+        <path class="ink-mtn ink-mtn--mid"
+              d="M0 520 L0 410 C86 398 132 344 226 352 C322 360 366 292 470 300 C566 308 604 372 700 366 C796 360 848 300 944 310 C1042 320 1088 388 1188 380 C1284 372 1352 410 1440 402 L1440 520 Z"/>
+        <path class="ink-mtn ink-mtn--near"
+              d="M0 520 L0 462 C120 448 176 414 286 424 C396 434 442 386 552 392 C660 398 706 442 806 438 C908 434 964 396 1066 404 C1168 412 1244 452 1340 446 C1388 443 1414 456 1440 452 L1440 520 Z"/>
+    </svg>
+    <span class="ink-scene__mist ink-scene__mist--a"></span>
+    <span class="ink-scene__mist ink-scene__mist--b"></span>
+    <span class="ink-scene__mist ink-scene__mist--c"></span>
+</div>
+
+<!-- ==================== 页头导航 ==================== -->
+<header class="site-header">
+    <div class="header-inner">
+        <a class="logo" href="index.html">
+            <img src="images/logo.svg" alt="墨韵诗心网站标志">
+            <span class="logo-text">墨韵诗心</span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="主导航">
+            <ul>
+                <li><a href="index.html" class="active">首&nbsp;&nbsp;页</a></li>
+                <li><a href="poems.html">诗词赏析</a></li>
+                <li><a href="poets.html">诗人小传</a></li>
+                <li><a href="game.html">诗词雅戏</a></li>
+                <li><a href="about.html">关于我们</a></li>
+            </ul>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开或收起导航菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- ==================== 首页 Banner ==================== -->
+<section class="hero">
+    <div class="hero-inner">
+        <p class="hero-kicker">诗 · 词 · 曲 · 赋</p>
+        <h1 class="hero-title">腹有诗书气自华</h1>
+        <p class="hero-desc">
+            从《诗经》的质朴到唐诗的恢弘，从宋词的婉约到元曲的率真，<br>
+            在平仄之间，与千年前的灵魂重逢。
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn--solid" href="poems.html">开始赏析</a>
+            <a class="btn btn--ghost" href="poets.html">认识诗人</a>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 名篇撷英（卡片布局） ==================== -->
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <h2>名篇撷英</h2>
+            <p>八首时令名篇，四列两排；点击任意一张翻面，读一读诗人落笔时的心境</p>
+        </div>
+
+        <div class="featured-meta" id="featuredMeta" aria-live="polite">
+            <span class="featured-meta__date">正在按时辰选诗…</span>
+        </div>
+
+        <div class="card-grid" id="featuredGrid"></div>
+
+        <noscript>
+            <p class="featured-meta__note">首页八张卡片会按清晨、日中、入夜自动换诗，需要启用 JavaScript。</p>
+        </noscript>
+    </div>
+</section>
+
+<!-- ==================== 诗词流变（图文浮动排版） ==================== -->
+<section class="section section--tinted">
+    <div class="container">
+        <div class="section-head">
+            <h2>诗词流变</h2>
+            <p>三千年诗脉，一脉相承</p>
+        </div>
+
+        <div class="prose-block clearfix reveal">
+            <img class="prose-block__img" src="images/ink-mountain.svg" alt="水墨山水长卷">
+            <h3>从《诗经》到唐诗宋词</h3>
+            <p>
+                中国是诗的国度。早在两千五百年前，《诗经》便以“赋比兴”的手法，将先民的劳作、
+                爱情与忧思吟唱成三百零五篇歌谣；屈原行吟泽畔，以《离骚》开辟了浪漫主义的源头。
+            </p>
+            <p>
+                及至唐代，格律渐臻完备，气象恢弘，李白之飘逸、杜甫之沉郁、王维之空灵，
+                共同构筑起中国诗歌的黄金时代。宋代词人另辟蹊径，以长短句写尽人间悲欢，
+                苏轼之旷达、李清照之婉约，令词体成为与诗并峙的文学高峰。
+            </p>
+            <ol class="num-list">
+                <li><strong>先秦</strong>——《诗经》《楚辞》，诗歌之源头活水</li>
+                <li><strong>汉魏六朝</strong>——乐府民歌与建安风骨，慷慨悲凉</li>
+                <li><strong>唐代</strong>——近体诗大成，诗仙诗圣并世而出</li>
+                <li><strong>宋代</strong>——词体鼎盛，婉约与豪放双峰并峙</li>
+                <li><strong>元明清</strong>——散曲小令兴起，诗词余韵悠长</li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 古韵清音（音频） ==================== -->
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <h2>古韵清音</h2>
+            <p>闭目聆听，让琴声与诗声同游</p>
+        </div>
+
+        <div class="audio-stack">
+            <div class="audio-box reveal">
+                <div class="audio-box__icon">琴</div>
+                <div class="audio-box__main">
+                    <h3>古琴曲 ·《流水》</h3>
+                    <p>全本八分十三秒，据《天闻阁琴谱》（1876）谱本，川派管平湖一脉传曲</p>
+                    <audio controls preload="none">
+                        <source src="audio/liushui.ogg" type="audio/ogg">
+                        您的浏览器不支持音频播放，请更换浏览器后再试。
+                    </audio>
+                    <p class="audio-box__credit">
+                        演奏：Charlie Huang ｜ 许可：CC BY 2.5 ｜ 录音来源：Wikimedia Commons（Liu Shui.ogg）
+                    </p>
+                </div>
+            </div>
+
+            <div class="audio-box reveal">
+                <div class="audio-box__icon">诗</div>
+                <div class="audio-box__main">
+                    <h3>诗朗诵 · 三首短章连读</h3>
+                    <p>《静夜思》→《春晓》→《登鹳雀楼》，约二十秒，句间留白</p>
+                    <audio controls preload="none">
+                        <source src="audio/shilang.ogg" type="audio/ogg">
+                        您的浏览器不支持音频播放，请更换浏览器后再试。
+                    </audio>
+                    <p class="audio-box__credit">
+                        音源由 AI 语音合成生成，仅用于本站课堂演示；朗读节奏为后期设定，非古人吟诵原声。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 作品演示（视频） ==================== -->
+<section class="section section--tinted" id="demo">
+    <div class="container">
+        <div class="section-head">
+            <h2>作品演示</h2>
+            <p>两分半走完全站：设计思路、页面流程与真实交互</p>
+        </div>
+
+        <div class="demo-box reveal">
+            <figure class="demo-box__screen">
+                <video controls preload="metadata" playsinline poster="images/demo-poster.jpg">
+                    <source src="video/demo.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放，请更换浏览器后再观看。
+                </video>
+            </figure>
+
+            <div class="demo-box__text">
+                <h3>墨韵诗心 · 功能演示</h3>
+                <p>全片为真实操作录屏，没有用截图剪辑拼接：翻卡、检索、朝代筛选、答题，都是当场点出来的。</p>
+                <ul>
+                    <li><strong>0:00</strong> 片头与首页立意，点击空白处可见墨圈荡开</li>
+                    <li><strong>0:18</strong> 八首名篇四列两排，翻面读写作背景</li>
+                    <li><strong>0:38</strong> 诗词流变图谱与古琴《流水》</li>
+                    <li><strong>0:56</strong> 检索“静夜思”，卡片翻面即见创作背景</li>
+                    <li><strong>1:18</strong> 精选赏析翻面、水墨意境短片实播</li>
+                    <li><strong>1:32</strong> 诗人小传、代表作《静夜思》展开、朝代筛选</li>
+                    <li><strong>1:58</strong> 诗词雅戏：补诗句填空、诗谜作答并给解析</li>
+                    <li><strong>2:16</strong> 关于我们与站点信息，片尾</li>
+                </ul>
+                <p class="demo-box__tip">
+                    时长 2 分 38 秒 ｜ 1920×1080 ｜ 约 9 MB ｜ 旁白为 AI 语音合成，配乐为站内古琴曲
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== 页脚 ==================== -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-col">
+            <h4>关于本站</h4>
+            <p>墨韵诗心是一个以中国古典诗词赏析为主题的公益学习网站，愿你在平仄之间，寻得片刻宁静。</p>
+        </div>
+        <div class="footer-col">
+            <h4>快速导航</h4>
+            <ul>
+                <li><a href="index.html">网站首页</a></li>
+                <li><a href="poems.html">诗词赏析</a></li>
+                <li><a href="poets.html">诗人小传</a></li>
+                <li><a href="game.html">诗词雅戏</a></li>
+                <li><a href="about.html">关于我们</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>联系我们</h4>
+            <p>邮箱：moyunshixin@example.com</p>
+            <p>电话：010-8888 6666</p>
+            <p>地址：北京市海淀区文韵路 1 号</p>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2025 墨韵诗心 · 中国古典诗词赏析网站　|　制作人：李思远（2023001 班）</p>
+        <p>本站为课程实践作品，所引诗词均属公有领域，仅供学习交流</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/home-rotation.js"></script>
+<script src="js/ink-ripple.js"></script>
+</body>
+</html>
+
+

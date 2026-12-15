@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 · 墨韵诗心</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="logo" href="index.html">
+            <img src="images/logo.svg" alt="墨韵诗心网站标志">
+            <span class="logo-text">墨韵诗心</span>
+        </a>
+        <nav class="main-nav" id="mainNav" aria-label="主导航">
+            <ul>
+                <li><a href="index.html">首&nbsp;&nbsp;页</a></li>
+                <li><a href="poems.html">诗词赏析</a></li>
+                <li><a href="poets.html">诗人小传</a></li>
+                <li><a href="game.html">诗词雅戏</a></li>
+                <li><a href="about.html" class="active">关于我们</a></li>
+            </ul>
+        </nav>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开或收起导航菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <h1>关于我们</h1>
+            <p>以诗会友，以文传心</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container two-col">
+            <div class="about-text reveal">
+                <h2>网站简介</h2>
+                <p>
+                    “墨韵诗心”是一个面向学生与传统文化爱好者的古典诗词赏析网站。
+                    我们选取历代经典诗词，辅以简要注释与赏析，力求在有限的篇幅内，
+                    呈现中国古典诗歌的意境之美与思想之光。
+                </p>
+                <p>
+                    网站所有页面均为原创设计，使用 HTML5 + CSS3 + JavaScript 手工编写，
+                    未使用任何第三方前端框架。配色取宣纸之暖白、墨色之沉稳、朱砂之点睛，
+                    希望给读者带来沉静而典雅的浏览体验。诗词检索数据来自诗泉诗词 API。
+                </p>
+
+                <h2>制作团队</h2>
+                <ul class="dot-list">
+                    <li><strong>指导教师：</strong>朱老师</li>
+                    <li><strong>网站设计 / 制作：</strong>李朋（计算机科学与技术18班）</li>
+                    <li><strong>技术支持：</strong>HTML5、CSS3、原生 JavaScript、诗泉诗词 API</li>
+                </ul>
+            </div>
+
+            <div class="about-aside reveal">
+                <h2>联系方式</h2>
+                <p>邮箱：moyunshixin@example.com</p>
+                <p>电话：010-8888 6666</p>
+                <p>地址：北京市海淀区文韵路 1 号</p>
+                <p>邮编：100089</p>
+
+                <h2>版权声明</h2>
+                <p>
+                    本站所引诗词均属公有领域，赏析文字为原创编写，
+                    仅供课程实践与学习交流，未经许可请勿用于商业用途。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 留言表单 ==================== -->
+    <section class="section section--tinted">
+        <div class="container">
+            <div class="section-head">
+                <h2>留言交流</h2>
+                <p>欢迎留下你最喜欢的诗句或对本站的意见</p>
+            </div>
+
+            <form class="contact-form reveal" action="about.html" method="get">
+                <div class="form-row">
+                    <label for="name">称呼</label>
+                    <input type="text" id="name" name="name" placeholder="请输入您的称呼" required>
+                </div>
+                <div class="form-row">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+                </div>
+                <div class="form-row">
+                    <label for="message">留言</label>
+                    <textarea id="message" name="message" rows="5" placeholder="写下你最喜欢的诗句……" required></textarea>
+                </div>
+                <div class="form-row form-row--inline">
+                    <label for="favorite">最喜欢的诗人</label>
+                    <select id="favorite" name="favorite">
+                        <option value="libai">李白</option>
+                        <option value="dufu">杜甫</option>
+                        <option value="wangwei">王维</option>
+                        <option value="wangzhihuan">王之涣</option>
+                    </select>
+                </div>
+                <div class="form-row form-row--inline">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="subscribe" value="yes">
+                        愿意接收本站更新通知
+                    </label>
+                </div>
+                <button type="submit" class="btn btn--solid">提交留言</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-col">
+            <h4>关于本站</h4>
+            <p>墨韵诗心是一个以中国古典诗词赏析为主题的公益学习网站，愿你在平仄之间，寻得片刻宁静。</p>
+        </div>
+        <div class="footer-col">
+            <h4>快速导航</h4>
+            <ul>
+                <li><a href="index.html">网站首页</a></li>
+                <li><a href="poems.html">诗词赏析</a></li>
+                <li><a href="poets.html">诗人小传</a></li>
+                <li><a href="game.html">诗词雅戏</a></li>
+                <li><a href="about.html">关于我们</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>联系我们</h4>
+            <p>邮箱：moyunshixin@example.com</p>
+            <p>电话：010-8888 6666</p>
+            <p>地址：北京市海淀区文韵路 1 号</p>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2025 墨韵诗心 · 中国古典诗词赏析网站　|　制作人：李思远（2023001 班）</p>
+        <p>本站为课程实践作品，所引诗词均属公有领域，仅供学习交流</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/ink-ripple.js"></script>
+</body>
+</html>

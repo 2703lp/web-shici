@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诗词赏析 · 墨韵诗心</title>
+    <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <a class="logo" href="index.html">
+            <img src="images/logo.svg" alt="墨韵诗心网站标志">
+            <span class="logo-text">墨韵诗心</span>
+        </a>
+        <nav class="main-nav" id="mainNav" aria-label="主导航">
+            <ul>
+                <li><a href="index.html">首&nbsp;&nbsp;页</a></li>
+                <li><a href="poems.html" class="active">诗词赏析</a></li>
+                <li><a href="poets.html">诗人小传</a></li>
+                <li><a href="game.html">诗词雅戏</a></li>
+                <li><a href="about.html">关于我们</a></li>
+            </ul>
+        </nav>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="展开或收起导航菜单">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <h1>诗词赏析</h1>
+            <p>细读经典，品味字句之间的情思与哲思</p>
+        </div>
+    </section>
+
+    <!-- ==================== 诗词搜索（诗泉 API） ==================== -->
+    <section class="section section--tinted" id="search-section">
+        <div class="container">
+            <div class="section-head">
+                <h2>诗海寻章</h2>
+                <p>输入诗名、作者或诗句，检索中华诗词库</p>
+            </div>
+
+            <form class="poem-search" id="poemSearchForm">
+                <div class="poem-search__row">
+                    <input type="search" id="poemSearchInput"
+                           placeholder="例如：静夜思、李白、床前明月光……"
+                           autocomplete="off" aria-label="搜索诗词">
+                    <button type="submit" class="btn btn--solid" id="poemSearchBtn">搜　索</button>
+                </div>
+                <p class="poem-search__hint" id="poemSearchHint">
+                    数据来源：诗泉诗词 API · 免费公共接口，无需登录 · 全文检索关键词至少 3 个字，输入诗人名可直接查看其作品
+                </p>
+            </form>
+
+            <p class="poem-cards-tip">检索结果以卡片排列，点击任意一张翻面，即可看到该诗的创作背景。</p>
+
+            <div class="poem-results" id="poemResults" aria-live="polite">
+                <!-- 搜索结果由 JS 动态渲染 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 精选赏析 ==================== -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>精选赏析</h2>
+                <p>三首千古名篇，点击卡片翻面，读它的写作背景与赏析</p>
+            </div>
+
+            <div class="poem-list poem-list--flip">
+                <div class="poem-flip poem-flip--classic" id="jingyesi" tabindex="0" role="button"
+                     aria-pressed="false" aria-label="《静夜思》：点击翻转查看创作背景与赏析">
+                    <div class="poem-flip__inner">
+                        <article class="poem-flip__face poem-flip__face--front">
+                            <div class="poem-flip__media">
+                                <img src="images/moon.svg" alt="静夜思月夜意境图">
+                            </div>
+                            <div class="poem-flip__head">
+                                <p class="poem-flip__meta">唐 · 五言绝句 · 李白</p>
+                                <h2 class="poem-flip__title">静夜思</h2>
+                            </div>
+                            <div class="poem-flip__content">
+                                <div class="poem-flip__verse">
+                                    床前明月光，疑是地上霜。<br>
+                                    举头望明月，低头思故乡。
+                                </div>
+                            </div>
+                            <span class="poem-flip__hint">点击翻面 · 看创作背景与赏析</span>
+                        </article>
+                        <article class="poem-flip__face poem-flip__face--back">
+                            <h3 class="poem-flip__back-title">创作背景与赏析</h3>
+                            <div class="poem-flip__back-body">
+                                <p class="poem-flip__back-text">
+                                    约作于唐玄宗开元十四年（726）秋，李白二十六岁，客居扬州旅舍。
+                                    夜半醒来，见床前月色如霜，举头低头之间乡愁忽至，遂成此二十字。
+                                </p>
+                                <p class="poem-flip__back-text">
+                                    全诗仅二十字，却以“月光”为线索，由“疑”到“望”再到“思”，
+                                    层层递进，将游子深夜难眠、思乡情切的心理刻画得淋漓尽致。
+                                    语言明白如话，意境却深远悠长，是李白诗歌中“天然去雕饰”的代表作。
+                                </p>
+                            </div>
+                            <p class="poem-flip__back-meta">唐 · 五言绝句 · 李白</p>
+                            <span class="poem-flip__back-hint">点击返回诗句</span>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="poem-flip poem-flip--classic" id="dengguanquelou" tabindex="0" role="button"
+                     aria-pressed="false" aria-label="《登鹳雀楼》：点击翻转查看创作背景与赏析">
+                    <div class="poem-flip__inner">
+                        <article class="poem-flip__face poem-flip__face--front">
+                            <div class="poem-flip__media">
+                                <img src="images/ink-mountain.svg" alt="登鹳雀楼山水意境图">
+                            </div>
+                            <div class="poem-flip__head">
+                                <p class="poem-flip__meta">唐 · 五言绝句 · 王之涣</p>
+                                <h2 class="poem-flip__title">登鹳雀楼</h2>
+                            </div>
+                            <div class="poem-flip__content">
+                                <div class="poem-flip__verse">
+                                    白日依山尽，黄河入海流。<br>
+                                    欲穷千里目，更上一层楼。
+                                </div>
+                            </div>
+                            <span class="poem-flip__hint">点击翻面 · 看创作背景与赏析</span>
+                        </article>
+                        <article class="poem-flip__face poem-flip__face--back">
+                            <h3 class="poem-flip__back-title">创作背景与赏析</h3>
+                            <div class="poem-flip__back-body">
+                                <p class="poem-flip__back-text">
+                                    鹳雀楼在今山西永济蒲州古城西的黄河岸边，北周时始建，因常有鹳雀栖于楼顶而得名。
+                                    王之涣登楼远眺，见白日依山、黄河入海，由眼前之景推及“更上一层楼”的人生理趣。
+                                </p>
+                                <p class="poem-flip__back-text">
+                                    前两句写景，一“依”一“入”，将落日与黄河的壮阔尽收笔底；
+                                    后两句由景入理，以登楼喻人生境界，只有不断攀登，才能开阔眼界。
+                                    全诗气势雄浑，哲理与诗情浑然一体，千古传诵。
+                                </p>
+                            </div>
+                            <p class="poem-flip__back-meta">唐 · 五言绝句 · 王之涣</p>
+                            <span class="poem-flip__back-hint">点击返回诗句</span>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="poem-flip poem-flip--classic" id="zhuliguan" tabindex="0" role="button"
+                     aria-pressed="false" aria-label="《竹里馆》：点击翻转查看创作背景与赏析">
+                    <div class="poem-flip__inner">
+                        <article class="poem-flip__face poem-flip__face--front">
+                            <div class="poem-flip__media">
+                                <img src="images/bamboo.svg" alt="竹里馆幽篁意境图">
+                            </div>
+                            <div class="poem-flip__head">
+                                <p class="poem-flip__meta">唐 · 五言绝句 · 王维</p>
+                                <h2 class="poem-flip__title">竹里馆</h2>
+                            </div>
+                            <div class="poem-flip__content">
+                                <div class="poem-flip__verse">
+                                    独坐幽篁里，弹琴复长啸。<br>
+                                    深林人不知，明月来相照。
+                                </div>
+                            </div>
+                            <span class="poem-flip__hint">点击翻面 · 看创作背景与赏析</span>
+                        </article>
+                        <article class="poem-flip__face poem-flip__face--back">
+                            <h3 class="poem-flip__back-title">创作背景与赏析</h3>
+                            <div class="poem-flip__back-body">
+                                <p class="poem-flip__back-text">
+                                    王维中晚年隐于蓝田辋川别业，日与山水琴书相伴。此诗为《辋川集》二十首之一，
+                                    写月夜独坐竹林、弹琴长啸；无人知晓，唯明月相照。
+                                </p>
+                                <p class="poem-flip__back-text">
+                                    诗人独坐竹林深处，弹琴长啸，以明月为知己。
+                                    “人不知”而“月相照”，写出一种清幽绝俗、物我两忘的禅意境界。
+                                    王维“诗中有画，画中有诗”的艺术特色在此诗中体现得尤为鲜明。
+                                </p>
+                            </div>
+                            <p class="poem-flip__back-meta">唐 · 五言绝句 · 王维</p>
+                            <span class="poem-flip__back-hint">点击返回诗句</span>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- 视频欣赏 -->
+                <div class="video-box reveal">
+                    <div class="video-box__text">
+                        <h2>水墨意境短片</h2>
+                        <p>一滴墨落入清水，浓淡自行散开——这正是中国诗画里“计白当黑”的呼吸。</p>
+                        <p>短片裁成竖幅，悬在墙上，像一轴未装裱的小画：看得见墨的沉降，也听得见水的静。</p>
+                        <p class="video-box__credit">
+                            影像：M0tty《Ink drops in water》｜ 许可：CC BY-SA 4.0 ｜ 来源：Wikimedia Commons
+                        </p>
+                        <p class="video-box__tip">
+                            提示：本片为 H.264（MP4）格式，主流浏览器均可播放，共约三十秒，可循环观看。
+                        </p>
+                    </div>
+                    <figure class="video-box__scroll">
+                        <video controls preload="none" poster="images/ink-water-poster.jpg" playsinline>
+                            <source src="video/ink-water.mp4" type="video/mp4">
+                            您的浏览器不支持视频播放，请更换浏览器后再试。
+                        </video>
+                        <figcaption>墨滴入水 · 立轴</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-col">
+            <h4>关于本站</h4>
+            <p>墨韵诗心是一个以中国古典诗词赏析为主题的公益学习网站，愿你在平仄之间，寻得片刻宁静。</p>
+        </div>
+        <div class="footer-col">
+            <h4>快速导航</h4>
+            <ul>
+                <li><a href="index.html">网站首页</a></li>
+                <li><a href="poems.html">诗词赏析</a></li>
+                <li><a href="poets.html">诗人小传</a></li>
+                <li><a href="game.html">诗词雅戏</a></li>
+                <li><a href="about.html">关于我们</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>联系我们</h4>
+            <p>邮箱：moyunshixin@example.com</p>
+            <p>电话：010-8888 6666</p>
+            <p>地址：北京市海淀区文韵路 1 号</p>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>© 2025 墨韵诗心 · 中国古典诗词赏析网站　|　制作人：李思远（2023001 班）</p>
+        <p>本站为课程实践作品，所引诗词均属公有领域，仅供学习交流</p>
+    </div>
+</footer>
+
+<script src="js/poem-backgrounds.js"></script>
+<script src="js/poets-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/poet-works.js"></script>
+    <script src="js/ink-ripple.js"></script>
+</body>
+</html>

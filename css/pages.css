@@ -1,0 +1,94 @@
+/* ===== 首页 ===== */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.hero-art { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 40px; min-height: 620px; padding: 90px 0; }
+.hero-title { font-size: clamp(3rem, 7.2vw, 5.4rem); line-height: 1.18; letter-spacing: .12em; color: var(--ink); font-weight: 700; }
+.hero-title em { font-style: normal; color: var(--cinnabar); position: relative; }
+.hero-sub { margin-top: 26px; font-size: 1.05rem; line-height: 2.1; color: var(--ink-soft); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 40px; }
+
+/* 名篇卡片 */
+.card-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 30px; }
+.poem-card { display: flex; flex-direction: column; padding: 32px 28px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: all .35s ease; position: relative; }
+.poem-card:hover { transform: translateY(-8px); border-color: var(--cinnabar); box-shadow: var(--shadow-lg); }
+.poem-card .poem-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.poem-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.poem-dynasty { padding: 3px 12px; background: var(--cinnabar); color: #fff8ef; font-size: .78rem; border-radius: 4px; }
+.poem-title { font-size: 1.4rem; letter-spacing: .22em; color: var(--ink); margin-bottom: 6px; }
+.poem-author { font-size: .85rem; color: var(--ink-light); margin-bottom: 18px; }
+.poem-lines { flex: 1; font-size: 1rem; line-height: 2.1; margin-bottom: 26px; }
+.poem-link { align-self: flex-start; font-size: .88rem; color: var(--cinnabar); transition: transform .3s ease; }
+.poem-card:hover .poem-link { transform: translateX(4px); }
+
+/* ===== 赏析页（shici.html） ===== */
+.page-hero { padding: 76px 0 56px; text-align: center; background: linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 100%); border-bottom: 1px solid var(--line); }
+.page-title { font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: .14em; color: var(--ink); margin-bottom: 16px; }
+.article-grid { display: flex; flex-direction: column; gap: 38px; }
+.article-card { display: grid; grid-template-columns: 260px 1fr; gap: 34px; padding: 30px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: all .35s ease; scroll-margin-top: 100px; }
+.article-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.article-media { overflow: hidden; border-radius: 10px; border: 1px solid var(--line); background: var(--paper-3); }
+.article-media svg { width: 100%; height: 100%; }
+.article-body h2 { font-size: 1.5rem; letter-spacing: .18em; color: var(--ink); margin-bottom: 6px; }
+.article-meta { font-size: .85rem; color: var(--cinnabar); margin-bottom: 18px; }
+.article-poem { padding: 18px 22px; margin-bottom: 20px; background: var(--paper-2); border-left: 3px solid var(--dai); border-radius: 6px; font-size: 1.05rem; line-height: 2.1; color: var(--ink); }
+.article-text { font-size: .96rem; line-height: 2.1; color: var(--ink-light); text-align: justify; }
+.article-audio, .article-bg { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line); }
+.article-audio strong, .article-bg strong { display: block; font-size: 0.98rem; color: var(--ink); margin-bottom: 10px; }
+.article-audio audio { width: 100%; height: 40px; border-radius: 4px; }
+.article-bg p { font-size: 0.94rem; color: var(--ink-light); line-height: 2; text-align: justify; }
+
+/* 锚点高亮闪烁动画 */
+@keyframes highlightBox {
+  0% { box-shadow: 0 0 0 0 rgba(176,58,46,0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(176,58,46,0); }
+  100% { box-shadow: var(--shadow); }
+}
+.article-card:target { animation: highlightBox 1.5s ease-out; border-color: var(--cinnabar); background-color: #fcf9f2; }
+
+/* ===== 体裁下拉表格 ===== */
+.table-wrap { margin-top: 68px; overflow-x: auto; }
+.poem-table { width: 100%; border-collapse: collapse; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.poem-table th { padding: 16px 18px; background: var(--dai); color: #f2e9d8; text-align: left; }
+.poem-table td { padding: 15px 18px; border-bottom: 1px solid var(--line); }
+.poem-table tbody tr:nth-child(even) { background: rgba(239,231,216,.5); }
+
+.genre-trigger { cursor: pointer; transition: background 0.3s; }
+.genre-trigger:hover { background: rgba(176,58,46,0.08) !important; }
+.genre-trigger td { font-weight: 600; color: var(--ink); }
+.arrow-icon { display: inline-block; font-size: 0.75rem; color: var(--ink-light); margin-right: 8px; transition: transform 0.3s ease, color 0.3s ease; }
+.genre-trigger.active .arrow-icon { transform: rotate(90deg); color: var(--cinnabar); }
+
+.genre-dropdown { display: none; background: var(--paper) !important; }
+.dropdown-inner { padding: 20px 24px; background: var(--paper-2); border-left: 3px solid var(--cinnabar); border-radius: 6px; margin: 8px 0; }
+.dropdown-title { font-size: 0.9rem; color: var(--cinnabar); margin-bottom: 14px; font-weight: 600; }
+.dropdown-list { display: flex; flex-wrap: wrap; gap: 14px 36px; }
+.poem-jump-link { color: var(--ink); border-bottom: 1px dashed var(--dai); padding-bottom: 3px; transition: all 0.3s; }
+.poem-jump-link:hover { color: var(--cinnabar); border-bottom-color: var(--cinnabar); }
+
+/* ===== 诗人页（shiren.html） ===== */
+.poet-search-box { display: flex; gap: 12px; max-width: 600px; margin: 0 auto 48px; background: var(--paper); padding: 10px; border-radius: 50px; box-shadow: var(--shadow); border: 1px solid var(--line); }
+.poet-search-box input { flex: 1; padding: 10px 20px; border: none; background: transparent; font-size: 1rem; outline: none; }
+.genre-accordion { margin-bottom: 40px; }
+.genre-group { margin-bottom: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.genre-header { padding: 20px 24px; background: var(--paper-2); cursor: pointer; display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 600; color: var(--ink); transition: background 0.3s; }
+.genre-header:hover { background: var(--paper-3); }
+.genre-header .toggle-icon { transition: transform 0.3s; color: var(--cinnabar); }
+.genre-group.active .genre-header .toggle-icon { transform: rotate(90deg); }
+.genre-content { display: none; padding: 24px; border-top: 1px dashed var(--line); }
+.genre-group.active .genre-content { display: block; }
+
+.poet-list-container { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+.poet-btn { padding: 10px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 30px; color: var(--ink-soft); transition: all 0.3s; }
+.poet-btn:hover, .poet-btn.active { background: var(--cinnabar); color: #fff; border-color: var(--cinnabar); box-shadow: 0 4px 12px rgba(176,58,46,0.3); }
+
+.poem-display-area { display: none; background: var(--paper-3); padding: 30px; border-radius: 10px; border-left: 4px solid var(--dai); }
+.poem-area-title { font-size: 1.1rem; color: var(--cinnabar); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.poem-item-card { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px dashed var(--line); }
+.poem-item-card:last-child { margin-bottom: 0; border-bottom: none; }
+.poem-item-title { font-size: 1.15rem; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+.poem-item-content { font-size: 1rem; color: var(--ink-light); line-height: 2; white-space: pre-wrap; }
+
+@media (max-width: 960px) {
+  .article-card { grid-template-columns: 1fr; }
+  .article-media svg { max-height: 220px; }
+}
