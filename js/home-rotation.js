@@ -441,6 +441,37 @@
         return null;
     }
 
+    /* ------------------------------------------------------------
+       季节：以四立为界（立春/立夏/立秋/立冬），而不是按公历月份切
+       立春前仍算上一个冬天，所以一、二月初还是「冬」
+       ------------------------------------------------------------ */
+    var SEASON_ORDER = ["spring", "summer", "autumn", "winter"];
+    var SEASON_LABEL = { spring: "春", summer: "夏", autumn: "秋", winter: "冬" };
+    var SEASON_NOTE = {
+        spring: "东风解冻，草木初生",
+        summer: "绿阴生凉，荷风渐起",
+        autumn: "金风玉露，霜叶初红",
+        winter: "岁暮天寒，梅雪相应"
+    };
+    var SEASON_TERM_INDEX = { spring: 2, summer: 8, autumn: 14, winter: 20 };
+
+    /** 某年某个季节的起始日（立春 / 立夏 / 立秋 / 立冬） */
+    function seasonStart(year, season) {
+        var t = termDate(year, SEASON_TERM_INDEX[season]);
+        return new Date(year, t.month - 1, t.day);
+    }
+
+    /** 当天所属季节 */
+    function getSeason(date) {
+        var y = date.getFullYear();
+        var d = new Date(y, date.getMonth(), date.getDate());
+        if (d >= seasonStart(y, "winter")) return "winter";
+        if (d >= seasonStart(y, "autumn")) return "autumn";
+        if (d >= seasonStart(y, "summer")) return "summer";
+        if (d >= seasonStart(y, "spring")) return "spring";
+        return "winter";
+    }
+
     function getSession(date) {
         var h = date.getHours();
         if (h >= 5 && h < 11) return "morning";
@@ -604,32 +635,66 @@
         return card;
     }
 
-    function renderMeta(date, session, term, selected) {
+    function renderMeta(date, session, term, selected, season, manual) {
         if (!metaBox) return;
         var parts = [];
         parts.push('<span class="featured-meta__date">' + (date.getMonth() + 1) + " 月 " +
             date.getDate() + " 日 · " + sessionLabel(session) + "</span>");
+
+        parts.push('<span class="featured-meta__season">' +
+            (manual ? "预览 · " : "时令 · ") + SEASON_LABEL[season] + "　" +
+            SEASON_NOTE[season] + "</span>");
 
         if (term) {
             parts.push('<span class="featured-meta__term">今日' + term + " · " +
                 (TERM_NOTES[term] || "节气当令") + "</span>");
         }
 
+        var tabs = SEASON_ORDER.map(function (key) {
+            var active = (key === season) ? " is-active" : "";
+            return '<button type="button" class="season-tab' + active +
+                '" data-season="' + key + '">' + SEASON_LABEL[key] + '</button>';
+        }).join("");
+
+        parts.push('<span class="featured-season" role="group" aria-label="按季节查看名篇">' +
+            '<span class="featured-season__label">四季</span>' + tabs +
+            '<button type="button" class="season-tab season-tab--live' + (manual ? "" : " is-active") +
+            '" data-season="live">随时令</button></span>');
+
         parts.push('<span class="featured-meta__note">' +
-            (term ? "首张为节气应景诗，其余随时段更换" : "八首皆合当下时辰") +
+            (manual
+                ? "正在看" + SEASON_LABEL[season] + "季选目；点「随时令」回到当下季节"
+                : (term ? "首张为节气应景诗，其余取当季篇目" : "八首皆合当下时令与时辰")) +
             "；每日 05:00 / 11:00 / 17:00 各换一批，当天不重样 · 下次 " +
             nextRefresh(date) + "</span>");
 
-        parts.push('<span class="featured-meta__list">今日选目：' +
+        parts.push('<span class="featured-meta__list">' + (manual ? "预览选目：" : "今日选目：") +
             selected.map(function (poem) { return "《" + poem.title + "》"; }).join("　") +
             "</span>");
 
         metaBox.innerHTML = parts.join("");
     }
 
+    /* 点四季标签：临时换季预览，点「随时令」回到自动 */
+    var manualSeason = null;
+
+    if (metaBox) {
+        metaBox.addEventListener("click", function (event) {
+            var btn = event.target && event.target.closest
+                ? event.target.closest(".season-tab") : null;
+            if (!btn) return;
+            var key = btn.getAttribute("data-season");
+            manualSeason = (key === "live") ? null : key;
+            lastSignature = "";
+            tick();
+        });
+    }
+
     function render(date) {
         var session = getSession(date);
         var term = getTodayTerm(date);
+        var liveSeason = getSeason(date);
+        var season = manualSeason || liveSeason;
         var recent = readRecent();
         var used = recent.slice();
         var selected = [];
@@ -643,22 +708,27 @@
             }
         }
 
-        // 2) 分层：最合时辰的 → 节气当天的同季篇目 → 全池兜底
+        // 2) 分层：本季 + 当下时辰 → 本季 → 节气同季 → 时辰 → 全池兜底
         var sessionPool = poolOf(session);
+        var seasonPool = POOL.filter(function (poem) {
+            return poem.season === season;
+        });
         var seasonMatch = term ? POOL.filter(function (poem) {
             return poem.season === TERM_SEASON[term];
         }) : [];
         var tiers = [];
 
-        if (term && seasonMatch.length) {
+        tiers.push(seasonPool.filter(function (poem) {
+            return sessionPool.indexOf(poem) !== -1;
+        }));
+        tiers.push(seasonPool);
+        if (seasonMatch.length) {
             tiers.push(seasonMatch.filter(function (poem) {
                 return sessionPool.indexOf(poem) !== -1;
             }));
             tiers.push(seasonMatch);
-            tiers.push(sessionPool);
-        } else {
-            tiers.push(sessionPool);
         }
+        tiers.push(sessionPool);
         tiers.push(POOL);
 
         // 3) 补齐到 8 首（同一天同一批互不重复）
@@ -675,12 +745,17 @@
 
         grid.innerHTML = "";
         selected.forEach(function (poem, index) {
-            var badge = (index === 0 && term) ? "节气 · " + term : "";
+            var badge = "";
+            if (index === 0) {
+                if (term) badge = "节气 · " + term;
+                else if (manualSeason) badge = "预览 · " + SEASON_LABEL[season] + "季";
+                else badge = "时令 · " + SEASON_LABEL[season] + "季";
+            }
             var seed = (index + (session === "morning" ? 1 : session === "noon" ? 2 : 0)) % IMAGES.length;
             grid.appendChild(createFeaturedCard(poem, session, badge, seed));
         });
 
-        renderMeta(date, session, term, selected);
+        renderMeta(date, session, term, selected, season, !!manualSeason);
     }
 
     /* ------------------------------------------------------------
@@ -690,7 +765,8 @@
 
     function tick() {
         var now = new Date();
-        var signature = dateKey(now) + "|" + getSession(now) + "|" + String(getTodayTerm(now));
+        var signature = dateKey(now) + "|" + getSession(now) + "|" + String(getTodayTerm(now)) +
+            "|" + (manualSeason || "live");
         if (signature === lastSignature) return;
         lastSignature = signature;
         render(now);
@@ -704,6 +780,7 @@
         pool: POOL,
         termDate: termDate,
         getTodayTerm: getTodayTerm,
+        getSeason: getSeason,
         getSession: getSession,
         render: render
     };
