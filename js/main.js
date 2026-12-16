@@ -572,6 +572,14 @@
                 poemResults.appendChild(createPoemCard(poem));
             });
 
+            // 发牌：检索结果从「诗海寻章」标题处逐张落下
+            if (window.CardDeal) {
+                window.CardDeal.deal(poemResults, {
+                    anchor: "#search-section .section-head h2",
+                    fade: ["#search-section .section-head", "#search-section .poem-search"]
+                });
+            }
+
             return true;
         }
 

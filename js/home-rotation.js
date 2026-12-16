@@ -756,6 +756,14 @@
         });
 
         renderMeta(date, session, term, selected, season, !!manualSeason);
+
+        // 发牌：卡片从「名篇撷英」标题处逐张落到网格里
+        if (window.CardDeal && grid) {
+            var head = metaBox && metaBox.parentElement
+                ? metaBox.parentElement.querySelector(".section-head h2")
+                : null;
+            window.CardDeal.deal(grid, { anchor: head || metaBox, fade: metaBox });
+        }
     }
 
     /* ------------------------------------------------------------
