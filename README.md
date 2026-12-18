@@ -34,7 +34,7 @@
 ├─ js/  main.js  home-rotation.js  ink-ripple.js  poem-backgrounds.js
 │      poets-data.js  poets-page.js  poet-works.js  game-data.js  game.js
 ├─ audio/  liushui.ogg（古琴《流水》选段）  shilang.ogg（AI 合成诗朗诵）
-├─ video/  demo.mp4（功能演示，2 分 58 秒 / 9.3 MB）  ink-water.mp4（墨滴入水）
+├─ video/  demo.mp4（功能演示，2 分 59 秒 / 9.4 MB）  ink-water.mp4（墨滴入水）
 └─ images/  logo.svg  bamboo.svg  moon.svg  ink-mountain.svg  *-poster.jpg
 ```
 

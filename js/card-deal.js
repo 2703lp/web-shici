@@ -72,8 +72,7 @@
             el.style.pointerEvents = "none";
         });
 
-        requestAnimationFrame(function () {
-            void container.offsetWidth;
+        var launch = function () {
             cards.forEach(function (el, i) {
                 window.setTimeout(function () {
                     el.style.transition = "transform " + dur +
@@ -98,7 +97,18 @@
                     }
                 }, i * stagger);
             });
-        });
+        };
+
+        // opt.hold：先亮出这手牌停一会儿，再开始发
+        var hold = typeof opt.hold === "number" ? opt.hold : 0;
+        if (hold > 0) {
+            window.setTimeout(launch, hold);
+        } else {
+            requestAnimationFrame(function () {
+                void container.offsetWidth;
+                launch();
+            });
+        }
     }
 
     function deal(container, opt) {
